@@ -67,8 +67,8 @@ pycodekg update --repo .
 ### Using the installer script
 
 ```bash
-# Re-run the installer with --wipe from your target repo
-bash scripts/install-skill.sh --wipe
+# From your target repo, re-run the installer in a pycode_kg clone with --wipe
+bash ~/repos/pycode_kg/scripts/install-skill.sh --wipe
 
 # Or via curl if not running from a local clone
 curl -fsSL https://raw.githubusercontent.com/Flux-Frontiers/pycode_kg/main/scripts/install-skill.sh \
