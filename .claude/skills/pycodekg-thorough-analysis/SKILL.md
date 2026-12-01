@@ -1,3 +1,18 @@
+---
+name: pycodekg-thorough-analysis
+description: >
+  Comprehensive architectural analysis of a Python repository using PyCodeKG's
+  graph traversal: complexity hotspots (highest fan-in and fan-out),
+  architectural patterns (core modules, integration points, bottlenecks),
+  dependency analysis (cyclic dependencies, tight coupling, layering
+  violations) and code quality signals (dead code, orphaned functions, call
+  depth). Use this skill when the user asks to "analyze this repository
+  thoroughly", "give me a complete pycodekg analysis", "pycodekg deep dive",
+  "repository architecture report", "find hotspots in this codebase", "run
+  pycodekg analyze", or wants a structured Markdown report on the health of a
+  Python codebase.
+---
+
 # PyCodeKG Thorough Repository Analysis Skill
 
 ## Overview
