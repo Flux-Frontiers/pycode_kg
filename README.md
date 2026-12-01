@@ -1,6 +1,9 @@
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Flux-Frontiers/pycode_kg/main/assets/logos/pycodekg_banner.png" alt="PyCodeKG" width="720"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Flux-Frontiers/pycode_kg/main/assets/logos/pycodekg_banner.png">
+    <img src="https://raw.githubusercontent.com/Flux-Frontiers/pycode_kg/main/assets/logos/pycodekg_banner_paper.png" alt="PyCodeKG" width="720"/>
+  </picture>
 </p>
 
 [![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue.svg)](https://www.python.org/)
