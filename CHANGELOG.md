@@ -9,6 +9,13 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Fixed
+
+- **The hook test no longer touches the repo it runs in.** A commit from a
+  linked worktree runs its hooks with `GIT_DIR` set, so the test's `git init`
+  re-initialized the real repository and set `core.bare = true`. The test now
+  clears git's environment first.
+
 ## [0.30.0] - 2026-11-24
 
 ### Fixed

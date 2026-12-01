@@ -14,6 +14,7 @@ import os
 import subprocess
 from pathlib import Path
 
+import pytest
 from click.testing import CliRunner
 
 from pycode_kg.cli.cmd_hooks import _PRE_COMMIT_HOOK, install_hooks
@@ -41,7 +42,13 @@ class TestTemplate:
 
 
 class TestInstall:
-    def test_writes_an_executable_hook_carrying_the_resolver(self, tmp_path: Path) -> None:
+    def test_writes_an_executable_hook_carrying_the_resolver(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A commit from a linked worktree runs its hooks with GIT_DIR set, and
+        # `git init` then re-initializes that repository, not tmp_path.
+        for var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"):
+            monkeypatch.delenv(var, raising=False)
         subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
         result = CliRunner().invoke(install_hooks, ["--repo", str(tmp_path), "--force"])
         assert result.exit_code == 0, result.output
