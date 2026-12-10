@@ -94,7 +94,9 @@ dependencies = [
     "numpy>=1.24.0",
     "pandas>=2.0.0",
     "rich>=14.3.3,<15",
-    "sentence-transformers>=5.4.1",
+    # Capped below 6: the fleet has not adopted 6.x (kgmodule-utils caps its
+    # [semantic] extra the same way).
+    "sentence-transformers>=5.4.1,<6",
     # Upper-bounded to keep resolution single-valued across extras: mcp and
     # sse-starlette float to any 1.x, but streamlit (viz extra) caps starlette
     # at <1.4.0. Without this ceiling a bare install resolves 1.6.0 while
@@ -170,7 +172,8 @@ dependencies = [
     # and leaves ambiguous names unresolved (the RESOLVES_TO fan-out fix).
     # 0.32.0: GraphStore.record_sources(), which the CLI build commands call
     # so pack() never serves a source file edited since the build.
-    "kgmodule-utils[semantic,viz3d,mcp]>=0.32.0",
+    # 0.35.0: KGModule takes embedder=, which PyCodeKG passes on.
+    "kgmodule-utils[semantic,viz3d,mcp]>=0.35.0",
 ]
 
 [project.optional-dependencies]

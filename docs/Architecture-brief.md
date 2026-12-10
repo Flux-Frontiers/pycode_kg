@@ -130,7 +130,7 @@ hits = idx.search("database setup", k=8)  # → List[SeedHit]
 Owns all four layers with lazy initialization. Supports context manager.
 
 ```python
-kg = PyCodeKG(repo_root, db_path, vectors_path, model=model)
+kg = PyCodeKG(repo_root, db_path, vectors_path, model=model, embedder=None)
 kg.build(wipe=True)           # full pipeline
 kg.build_graph(wipe=True)     # AST → SQLite only
 kg.build_index(wipe=True)     # SQLite → sqlite-vec only
@@ -140,6 +140,8 @@ kg.callers(node_id)           # → List[dict]  (two-phase fan-in)
 kg.stats()                    # → BuildStats
 kg.node(node_id)              # fetch node dict
 ```
+
+Pass `embedder=` to use an embedder that is already loaded in place of loading `model`; a caller that serves several KGs holds one model that way.
 
 **Result types:**
 - **BuildStats**: repo_root, db_path, total_nodes, total_edges, node_counts, edge_counts, indexed_rows?, index_dim?
