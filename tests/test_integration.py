@@ -19,6 +19,7 @@ import textwrap
 from pathlib import Path
 
 import pytest
+from kg_utils.contract import check_embedder
 
 from pycode_kg.index import (
     SeedHit,
@@ -205,8 +206,8 @@ def built_kg(tmp_path_factory, sample_repo, real_embedder):
         repo_root=sample_repo,
         db_path=tmp / "graph.sqlite",
         vectors_path=tmp / "vectors.sqlite",
+        embedder=real_embedder,  # the pre-loaded embedder, to avoid a second load
     )
-    kg._embedder = real_embedder  # inject pre-loaded embedder to avoid double load
     kg.build(wipe=True)
     return kg
 
@@ -268,3 +269,26 @@ def test_pycodekg_real_query_hop0_vs_hop1(built_kg):
     result_hop0 = built_kg.query("authentication", k=5, hop=0)
     result_hop1 = built_kg.query("authentication", k=5, hop=1)
     assert len(result_hop1.nodes) >= len(result_hop0.nodes)
+
+
+@pytest.mark.slow
+@pytest.mark.integration
+def test_pycodekg_embeds_with_the_embedder_it_is_given(built_kg, real_embedder, monkeypatch):
+    """One caller, one model: kg-rag hands every KG the embedder it already holds."""
+
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("PyCodeKG loaded a model of its own")
+
+    monkeypatch.setattr("kg_utils.pipeline.SentenceTransformerEmbedder", refuse)
+
+    def reopen(embedder=None):
+        return PyCodeKG(
+            built_kg.repo_root, built_kg.db_path, built_kg.vectors_path, embedder=embedder
+        )
+
+    # Without an embedder the KG loads its own, so the refusal above is a real check.
+    with pytest.raises(AssertionError, match="loaded a model of its own"):
+        reopen().query("retrieve user from database", k=3)
+
+    assert check_embedder(reopen, real_embedder, "retrieve user from database") == []
+    assert reopen(real_embedder).query("retrieve user from database", k=3).nodes

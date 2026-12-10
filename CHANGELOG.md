@@ -9,6 +9,25 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Added
+
+- **`PyCodeKG` takes `embedder=`.** A caller that serves several KGs passes
+  the embedder it already holds, and `PyCodeKG` loads no model of its own.
+  Without it, nothing changes: the default model loads on first use. kg-rag
+  can now hand its shared embedder to the constructor.
+- **A paper banner and logo for GitHub's light mode.** The README shows the
+  dark banner in dark mode and the paper one in light mode.
+
+### Changed
+
+- **Requires kgmodule-utils 0.35.0**, whose `KGModule` takes `embedder=`.
+- **`sentence-transformers` is capped below 6.** The lock had moved to 6.0.1;
+  it is back on 5.7.0, the version the rest of the fleet runs.
+- **The lock moves filelock from 4.2.6 to 4.4.2**, which closes its open
+  security advisories.
+- **The `new-kg-module` skill no longer scaffolds a package adapter.** kg-rag
+  owns the adapters for every KG.
+
 ### Fixed
 
 - **The hook test no longer touches the repo it runs in.** A commit from a

@@ -21,6 +21,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from pycode_kg.graph import CodeGraph
+from pycode_kg.index import Embedder
 from pycode_kg.module.base import KGModule
 from pycode_kg.module.extractor import KGExtractor, PyCodeKGExtractor
 from pycode_kg.module.types import (
@@ -90,6 +91,8 @@ class PyCodeKG(KGModule):
     :param vectors_path: sqlite-vec vector store path (defaults to
         ``<repo_root>/.pycodekg/vectors.sqlite``).
     :param model: Sentence-transformer model name.
+    :param embedder: An embedder to use in place of loading ``model``; a
+        caller that serves many KGs passes the one it already holds.
     """
 
     _default_dir = ".pycodekg"
@@ -101,6 +104,7 @@ class PyCodeKG(KGModule):
         vectors_path: str | Path | None = None,
         *,
         model: str = DEFAULT_MODEL,
+        embedder: Embedder | None = None,
     ) -> None:
         """Initialise ``PyCodeKG`` and resolve all paths.
 
@@ -108,12 +112,14 @@ class PyCodeKG(KGModule):
         :param db_path: Path to the SQLite database file.
         :param vectors_path: Path to the sqlite-vec vector store file.
         :param model: Sentence-transformer model name used for embedding.
+        :param embedder: An embedder to use in place of loading ``model``.
         """
         super().__init__(
             repo_root,
             db_path=db_path,
             model=model,
             vector_backend="sqlite-vec",
+            embedder=embedder,
         )
         if vectors_path is not None:
             self.vectors_path = Path(vectors_path)

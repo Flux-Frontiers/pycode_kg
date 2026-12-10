@@ -205,6 +205,28 @@ src/pycode_kg/
 
 The MCP server, the CLI, and the Streamlit app are thin wrappers over the same store + index + ranking core — there is exactly one code path for each capability. The latest architectural deep-dive is in [docs/analysis_v0.30.0.md](docs/analysis_v0.30.0.md), produced (of course) by `pycodekg analyze` against this very repo.
 
+### From Python
+
+`PyCodeKG` is the same core the CLI and the MCP server use:
+
+```python
+from pycode_kg import PyCodeKG
+
+kg = PyCodeKG(".")
+result = kg.query("database connection setup", k=8, hop=1)
+```
+
+To serve several KGs from one loaded model, pass `embedder=`:
+
+```python
+from kg_utils.embedder import get_embedder
+from pycode_kg import PyCodeKG
+
+kg = PyCodeKG(".", embedder=get_embedder())
+```
+
+Without `embedder=`, `PyCodeKG` loads the default model on first use.
+
 ---
 
 ## Documentation map
