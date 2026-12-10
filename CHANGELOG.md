@@ -9,6 +9,8 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-10
+
 ### Added
 
 - **`PyCodeKG` takes `embedder=`.** A caller that serves several KGs passes
