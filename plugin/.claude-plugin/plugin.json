@@ -1,0 +1,13 @@
+{
+  "name": "pycodekg",
+  "version": "0.31.0",
+  "description": "PyCodeKG: a semantic and structural knowledge graph of a Python codebase, served to Claude Code over MCP, with its skills.",
+  "author": {
+    "name": "Eric G. Suchanek, PhD",
+    "url": "https://github.com/Flux-Frontiers"
+  },
+  "homepage": "https://github.com/Flux-Frontiers/pycode_kg",
+  "repository": "https://github.com/Flux-Frontiers/pycode_kg",
+  "license": "Elastic-2.0",
+  "keywords": ["knowledge-graph", "python", "code-search", "mcp"]
+}
