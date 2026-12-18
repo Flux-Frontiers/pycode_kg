@@ -11,6 +11,9 @@ Note: older entries preserve the API names used at that release (for example com
 
 ### Removed
 
+- The copies of the `kgrag`, `kgrag-usage` and `new-kg-module` Claude Code
+  skills in `.claude/skills`, and their packaged `.skill` archives. The
+  skills now live in KGRAG at `plugin/skills/`.
 - The copy of the `dockg` Claude Code skill in `.claude/skills/dockg`. The
   skill now lives in doc_kg at `plugin/skills/dockg/SKILL.md`.
 
