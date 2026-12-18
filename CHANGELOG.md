@@ -9,6 +9,11 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Removed
+
+- The copy of the `dockg` Claude Code skill in `.claude/skills/dockg`. The
+  skill now lives in doc_kg at `plugin/skills/dockg/SKILL.md`.
+
 ## [0.31.0] - 2026-12-10
 
 ### Added
