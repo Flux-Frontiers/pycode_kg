@@ -141,7 +141,7 @@ else
     SCRIPT_DIR=""
     REPO_ROOT=""
 fi
-LOCAL_SKILL="${REPO_ROOT:+${REPO_ROOT}/.claude/skills/pycodekg/SKILL.md}"
+LOCAL_SKILL="${REPO_ROOT:+${REPO_ROOT}/plugin/skills/pycodekg/SKILL.md}"
 
 # The target repo is where the user ran the script from (CWD).
 TARGET_REPO="${PWD}"
@@ -177,22 +177,22 @@ for SKILL_DIR in "${SKILL_DIRS[@]}"; do
             echo "  Copying skill files from local clone..."
             FIRST_RUN=0
         fi
-        _exec cp "${REPO_ROOT}/.claude/skills/pycodekg/SKILL.md" "${SKILL_DIR}/SKILL.md"
-        _exec cp "${REPO_ROOT}/.claude/skills/pycodekg/references/installation.md" "${REFS_DIR}/installation.md"
+        _exec cp "${REPO_ROOT}/plugin/skills/pycodekg/SKILL.md" "${SKILL_DIR}/SKILL.md"
+        _exec cp "${REPO_ROOT}/plugin/skills/pycodekg/references/installation.md" "${REFS_DIR}/installation.md"
     else
         if [ "${FIRST_RUN:-1}" = "1" ]; then
             echo "→ No local clone detected. Downloading from GitHub..."
             FIRST_RUN=0
         fi
         if [ -n "$DRY_RUN" ]; then
-            echo "  [dry-run] would download ${RAW_BASE}/.claude/skills/pycodekg/SKILL.md → ${SKILL_DIR}/SKILL.md"
-            echo "  [dry-run] would download ${RAW_BASE}/.claude/skills/pycodekg/references/installation.md → ${REFS_DIR}/installation.md"
+            echo "  [dry-run] would download ${RAW_BASE}/plugin/skills/pycodekg/SKILL.md → ${SKILL_DIR}/SKILL.md"
+            echo "  [dry-run] would download ${RAW_BASE}/plugin/skills/pycodekg/references/installation.md → ${REFS_DIR}/installation.md"
         elif command -v curl &>/dev/null; then
-            curl -fsSL "${RAW_BASE}/.claude/skills/pycodekg/SKILL.md" -o "${SKILL_DIR}/SKILL.md"
-            curl -fsSL "${RAW_BASE}/.claude/skills/pycodekg/references/installation.md" -o "${REFS_DIR}/installation.md"
+            curl -fsSL "${RAW_BASE}/plugin/skills/pycodekg/SKILL.md" -o "${SKILL_DIR}/SKILL.md"
+            curl -fsSL "${RAW_BASE}/plugin/skills/pycodekg/references/installation.md" -o "${REFS_DIR}/installation.md"
         elif command -v wget &>/dev/null; then
-            wget -q "${RAW_BASE}/.claude/skills/pycodekg/SKILL.md" -O "${SKILL_DIR}/SKILL.md"
-            wget -q "${RAW_BASE}/.claude/skills/pycodekg/references/installation.md" -O "${REFS_DIR}/installation.md"
+            wget -q "${RAW_BASE}/plugin/skills/pycodekg/SKILL.md" -O "${SKILL_DIR}/SKILL.md"
+            wget -q "${RAW_BASE}/plugin/skills/pycodekg/references/installation.md" -O "${REFS_DIR}/installation.md"
         else
             echo "ERROR: Neither curl nor wget found. Install one and retry."
             exit 1
