@@ -9,8 +9,17 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Changed
+
+- The `pycodekg` and `pycodekg-thorough-analysis` Claude Code skills moved
+  to `plugin/skills/`. `.claude/skills/<name>` is now a symlink to each,
+  `scripts/install-skill.sh` copies or downloads `pycodekg` from the new
+  path, and `/sync-mcp-docs` edits and stages the files there.
+
 ### Removed
 
+- The `skill-creator` and `documentation-lookup` skills in
+  `.claude/skills`. They are general-purpose skills, not part of pycode-kg.
 - The copies of the `kgrag`, `kgrag-usage` and `new-kg-module` Claude Code
   skills in `.claude/skills`, and their packaged `.skill` archives. The
   skills now live in KGRAG at `plugin/skills/`.

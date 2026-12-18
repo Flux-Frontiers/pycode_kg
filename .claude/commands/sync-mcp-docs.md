@@ -79,7 +79,7 @@ Do NOT homogenize formats — each file has its own style.
 - **"Available Tools" table** (in the MCP section) — Each tool needs a row with correct
   signature and description. Add missing tools; update changed signatures.
 
-### 2b. `.claude/skills/pycodekg/SKILL.md`
+### 2b. `plugin/skills/pycodekg/SKILL.md`
 
 - **Frontmatter `description:` field** — The `using the stats / ... MCP tools` list
   must include all tools by name (slash-separated).
@@ -88,7 +88,7 @@ Do NOT homogenize formats — each file has its own style.
 - **"### Typical session workflow"** code block — Update numbered steps to reflect the
   recommended tool sequence including any new tools.
 
-### 2c. `.claude/skills/pycodekg/references/CHEATSHEET.md`
+### 2c. `plugin/skills/pycodekg/references/CHEATSHEET.md`
 
 This is the portable cheatsheet for use in other repos. It mirrors `docs/CHEATSHEET.md`
 but uses generic examples (not pycode_kg-specific node IDs where possible).
@@ -98,7 +98,7 @@ but uses generic examples (not pycode_kg-specific node IDs where possible).
   - Missing tool sections (use compact style)
   - Section numbering
 
-### 2d. `.claude/skills/pycodekg/clinerules.md`
+### 2d. `plugin/skills/pycodekg/clinerules.md`
 
 This is a template for `.clinerules` in repos using Cline. It contains an "Available tools"
 bulleted list inside a code fence. Update:
@@ -144,9 +144,9 @@ If inconsistencies are found, fix them before proceeding.
 1. Stage all modified documentation files:
    ```bash
    git add docs/MCP.md docs/CHEATSHEET.md README.md \
-           .claude/skills/pycodekg/SKILL.md \
-           .claude/skills/pycodekg/references/CHEATSHEET.md \
-           .claude/skills/pycodekg/clinerules.md \
+           plugin/skills/pycodekg/SKILL.md \
+           plugin/skills/pycodekg/references/CHEATSHEET.md \
+           plugin/skills/pycodekg/clinerules.md \
            .vscode/copilot-instructions.md
    ```
    Add `CLAUDE.md` if it was modified.
@@ -161,9 +161,9 @@ If inconsistencies are found, fix them before proceeding.
    - docs/MCP.md: ...
    - docs/CHEATSHEET.md: ...
    - README.md: ...
-   - .claude/skills/pycodekg/SKILL.md: ...
-   - .claude/skills/pycodekg/references/CHEATSHEET.md: ...
-   - .claude/skills/pycodekg/clinerules.md: ...
+   - plugin/skills/pycodekg/SKILL.md: ...
+   - plugin/skills/pycodekg/references/CHEATSHEET.md: ...
+   - plugin/skills/pycodekg/clinerules.md: ...
    - .vscode/copilot-instructions.md: ...
 
    Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
