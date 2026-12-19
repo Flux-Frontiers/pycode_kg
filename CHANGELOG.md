@@ -9,6 +9,12 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Changed
+
+- The README quick-start and `docs/INSTALLATION.md` install `pycodekg` as a
+  global tool with `uv tool install pycode-kg`, the copy the Claude Code plugin
+  runs. `pip install pycode-kg` stays as the path for library use.
+
 ## [0.32.0] - 2026-12-19
 
 ### Added

@@ -118,14 +118,14 @@ Full reports in [assessments/](assessments/).
 **Requirements:** Python ≥ 3.12, < 3.14
 
 ```bash
-pip install 'pycode-kg[viz,viz3d]'        # base + Streamlit + 3-D viewer
+uv tool install 'pycode-kg[viz,viz3d]'    # the pycodekg command, with Streamlit + 3-D viewer
 
 cd /path/to/your/repo
 pycodekg init --repo .                    # download model, build graph, install hooks, snapshot
 pycodekg analyze .                        # the architectural report
 ```
 
-That's the recommended path. Variants (minimal install, MCP-only, contributor setup) are in [docs/INSTALLATION.md](docs/INSTALLATION.md). Every capability is a subcommand of the single `pycodekg` entry point — `pycodekg analyze`, `pycodekg build`, `pycodekg mcp` — so that one name is all a Makefile or an MCP config needs.
+That's the recommended path: `pycodekg` is a tool, installed once and run from any repo, and the Claude Code plugin runs that copy. To import PyCodeKG as a library instead, `pip install pycode-kg`. Variants (minimal install, MCP-only, contributor setup) are in [docs/INSTALLATION.md](docs/INSTALLATION.md). Every capability is a subcommand of the single `pycodekg` entry point — `pycodekg analyze`, `pycodekg build`, `pycodekg mcp` — so that one name is all a Makefile or an MCP config needs.
 
 ---
 

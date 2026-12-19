@@ -38,7 +38,26 @@ Python ≥ 3.12, < 3.14
 
 ---
 
+## Install as a tool (recommended)
+
+`pycodekg` is a command you run against a repo, so install it once, globally.
+The Claude Code plugin and the MCP configs below run this copy:
+
+```bash
+# Core install (SQLite + sqlite-vec + MCP server)
+uv tool install pycode-kg                  # or: pipx install pycode-kg
+
+# With both visualizers
+uv tool install 'pycode-kg[viz,viz3d]'
+```
+
+After a new release, upgrade with `uv tool upgrade pycode-kg`.
+
+---
+
 ## Install via pip
+
+To import PyCodeKG as a library in your own project:
 
 ```bash
 # Core install (SQLite + sqlite-vec + MCP server)
