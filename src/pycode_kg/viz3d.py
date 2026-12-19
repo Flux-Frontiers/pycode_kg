@@ -268,7 +268,7 @@ class DocstringPopup(QDialog):
         self.setWindowTitle(title)
         self.setMinimumSize(600, 400)
         self.on_close_callback = on_close_callback
-        self.setWindowModality(Qt.NonModal)  # ty: ignore[unresolved-attribute]
+        self.setWindowModality(Qt.NonModal)  # ty: ignore[missing-attribute]
 
         if parent:
             geo = parent.screen().geometry()
@@ -284,7 +284,7 @@ class DocstringPopup(QDialog):
         close_btn.clicked.connect(self.close)  # ty: ignore[invalid-argument-type]
         layout.addWidget(close_btn)
 
-    def closeEvent(self, event):  # ty: ignore[invalid-method-override]
+    def closeEvent(self, event):  # ty: ignore[lost-keyword-for-regular-parameter]
         """Trigger the close callback if set."""
         if self.on_close_callback:
             self.on_close_callback()
@@ -1100,7 +1100,7 @@ class MainWindow(QMainWindow):
         btn_row.addWidget(self.reset_settings_button)
 
         self.status_display = QLabel("Ready")
-        self.status_display.setTextInteractionFlags(Qt.TextBrowserInteraction)  # ty: ignore[unresolved-attribute]
+        self.status_display.setTextInteractionFlags(Qt.TextBrowserInteraction)  # ty: ignore[missing-attribute]
         self.status_display.setStyleSheet(
             "font-weight:bold; font-size:13px; background-color:white; color:black;"
         )
@@ -1148,22 +1148,22 @@ class MainWindow(QMainWindow):
         self.module_selector.itemSelectionChanged.connect(self.update_selected_modules)
 
         self.cb_methods.stateChanged.connect(
-            lambda s: setattr(self.visualizer, "show_methods", s == Qt.Checked)  # ty: ignore[unresolved-attribute]
+            lambda s: setattr(self.visualizer, "show_methods", s == Qt.Checked)  # ty: ignore[missing-attribute]
         )
         self.cb_symbols.stateChanged.connect(
-            lambda s: setattr(self.visualizer, "show_symbols", s == Qt.Checked)  # ty: ignore[unresolved-attribute]
+            lambda s: setattr(self.visualizer, "show_symbols", s == Qt.Checked)  # ty: ignore[missing-attribute]
         )
         self.cb_contains.stateChanged.connect(
-            lambda s: setattr(self.visualizer, "show_contains", s == Qt.Checked)  # ty: ignore[unresolved-attribute]
+            lambda s: setattr(self.visualizer, "show_contains", s == Qt.Checked)  # ty: ignore[missing-attribute]
         )
         self.cb_calls.stateChanged.connect(
-            lambda s: setattr(self.visualizer, "show_calls", s == Qt.Checked)  # ty: ignore[unresolved-attribute]
+            lambda s: setattr(self.visualizer, "show_calls", s == Qt.Checked)  # ty: ignore[missing-attribute]
         )
         self.cb_imports.stateChanged.connect(
-            lambda s: setattr(self.visualizer, "show_imports", s == Qt.Checked)  # ty: ignore[unresolved-attribute]
+            lambda s: setattr(self.visualizer, "show_imports", s == Qt.Checked)  # ty: ignore[missing-attribute]
         )
         self.cb_inherits.stateChanged.connect(
-            lambda s: setattr(self.visualizer, "show_inherits", s == Qt.Checked)  # ty: ignore[unresolved-attribute]
+            lambda s: setattr(self.visualizer, "show_inherits", s == Qt.Checked)  # ty: ignore[missing-attribute]
         )
 
         self.visualize_button.clicked.connect(self.on_visualize_clicked)
@@ -1582,7 +1582,7 @@ class MainWindow(QMainWindow):
                 pass
         gc.collect()
 
-    def closeEvent(self, event) -> None:  # ty: ignore[invalid-method-override]
+    def closeEvent(self, event) -> None:  # ty: ignore[lost-keyword-for-regular-parameter]
         """Handle window close with cleanup."""
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")

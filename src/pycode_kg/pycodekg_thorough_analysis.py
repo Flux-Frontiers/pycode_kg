@@ -543,7 +543,8 @@ class PyCodeKGAnalyzer:
             )
             return
         elapsed = time.monotonic() - t0
-        result = f"  {self._phase_result}" if self._phase_result else ""
+        # fn() sets _phase_result; ty keeps the "" narrowed from before the call.
+        result = f"  {self._phase_result}" if self._phase_result else ""  # ty: ignore[redundant-condition]
         self.console.print(
             f"  [cyan]▶ Phase {num:2d}/{self._TOTAL_PHASES}:[/cyan]"
             f" {name}{result}  [green]({elapsed:.1f}s)[/green]"

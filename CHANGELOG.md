@@ -9,6 +9,8 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-19
+
 ### Added
 
 - `pycodekg` Claude Code plugin in `plugin/`: `.claude-plugin/plugin.json`,
@@ -24,7 +26,9 @@ Note: older entries preserve the API names used at that release (for example com
 - Requires `kgmodule-utils>=0.37.0`, for `--write-plugin`.
 - The repo's own `.mcp.json` no longer defines the `pycodekg` server; the
   plugin provides it.
-
+- Dependencies relocked to their latest releases, including
+  huggingface-hub 2.8 and ty 1.5; `# ty: ignore` comments use ty 1.5's
+  rule names.
 - The `pycodekg` and `pycodekg-thorough-analysis` Claude Code skills moved
   to `plugin/skills/`. `.claude/skills/<name>` is now a symlink to each,
   `scripts/install-skill.sh` copies or downloads `pycodekg` from the new
