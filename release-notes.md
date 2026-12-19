@@ -1,34 +1,43 @@
-# Release Notes -- v0.31.0
+# Release Notes -- v0.32.0
 
-> Released: 2026-12-10
+> Released: 2026-12-19
 
-`PyCodeKG` takes `embedder=`. A caller that serves several knowledge graphs,
-such as kg-rag, can hand it the embedder it already holds, so one model serves
-them all and PyCodeKG loads none of its own. Without the argument nothing
-changes: the default model loads on first use.
+PyCodeKG now ships as a Claude Code plugin. Installing it from the
+`flux-frontiers` marketplace gives Claude Code the `pycodekg` MCP server and
+the PyCodeKG skills in one step, with no `.mcp.json` to edit. The plugin runs
+the globally installed `pycodekg` tool and never installs Python itself.
 
 ## What changed
 
-**One embedder for many KGs.** The constructor passes `embedder=` on to
-`KGModule`, which kgmodule-utils 0.35.0 added. A new test on a real store
-checks that a query uses the embedder it was given and that no second model
-loads. kg-rag 0.24.0 passes its own tests against this release whichever way
-it hands over the embedder.
+**The plugin.** `plugin/` holds the plugin's manifest, its MCP config, a
+small wrapper that starts the global `pycodekg` (and refuses a project
+virtualenv's copy), the `pycodekg` and `pycodekg-thorough-analysis` skills,
+and a reference of all 20 MCP tools. Everything but the skills is generated
+from the live server by `pycodekg mcp --write-plugin plugin`, and a test
+fails when the committed files drift from what the server would generate,
+so the plugin always matches the tools it serves.
 
-**Dependencies.** The kgmodule-utils floor is 0.35.0. `sentence-transformers`
-is capped below 6: the lock had drifted to 6.0.1 and is back on 5.7.0, the
-version the rest of the fleet runs. The lock moves filelock to 4.4.2, which
-closes its open security advisories.
+**Skills in one place.** The skills that used to be copied into
+`.claude/skills` now live once, in `plugin/skills/`; general-purpose and
+other modules' skills were removed from this repo.
 
-**Smaller changes.** The README shows a paper banner in GitHub's light mode,
-and the `new-kg-module` skill no longer scaffolds a package adapter, since
-kg-rag owns the adapters. A hook test no longer touches the repository it
-runs in.
+**Dependencies.** pycode-kg now requires kgmodule-utils 0.37.0 or later,
+which provides the plugin generator. The lock was refreshed to current
+releases.
 
 ## Upgrading
 
-Nothing to do. Existing stores open and answer as before, and code that
-constructs `PyCodeKG` without `embedder=` behaves as it did.
+Install or upgrade the tool globally with `uv tool install pycode-kg`, then
+in Claude Code:
+
+```
+/plugin marketplace add Flux-Frontiers/KGRAG
+/plugin install pycodekg@flux-frontiers
+```
+
+Turn on auto-update for the marketplace in `/plugin`. If a project's
+`.mcp.json` also defines a `pycodekg` server, remove that entry, or Claude
+Code starts the server twice. Existing graphs need no rebuild.
 
 ---
 
