@@ -221,6 +221,36 @@ The Quick Start installer (`curl ... | bash`) writes all MCP config files automa
 /setup-mcp [/path/to/repo]
 ```
 
+### Claude Code plugin
+
+In Claude Code, the `pycodekg` plugin replaces the `.mcp.json` entry below.
+It starts the server for the open project and adds the `pycodekg` and
+`pycodekg-thorough-analysis` skills.
+
+1. Install the tool globally. The plugin runs it and never installs Python:
+
+   ```bash
+   uv tool install pycode-kg
+   ```
+
+2. Add the fleet marketplace and install the plugin:
+
+   ```
+   /plugin marketplace add Flux-Frontiers/KGRAG
+   /plugin install pycodekg@flux-frontiers
+   ```
+
+3. In `/plugin`, turn on auto-update for the `flux-frontiers` marketplace.
+
+Under the plugin, tools are named `mcp__plugin_pycodekg_pycodekg__<tool>`
+and skills `pycodekg:pycodekg`. Remove any `pycodekg` entry from the
+project's `.mcp.json`, or Claude Code starts the server twice. The server
+starts only in a folder with a built graph (`pycodekg build`).
+
+To regenerate the plugin's files after changing a tool, run
+`pycodekg mcp --write-plugin plugin` from the repo root;
+`tests/test_plugin.py` fails until you do.
+
 ### Claude Code / Kilo Code — `.mcp.json`
 
 ```json

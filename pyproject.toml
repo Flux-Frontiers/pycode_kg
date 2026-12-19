@@ -173,7 +173,8 @@ dependencies = [
     # 0.32.0: GraphStore.record_sources(), which the CLI build commands call
     # so pack() never serves a source file edited since the build.
     # 0.35.0: KGModule takes embedder=, which PyCodeKG passes on.
-    "kgmodule-utils[semantic,viz3d,mcp]>=0.35.0",
+    # 0.37.0: `pycodekg mcp --write-plugin`, which generates plugin/.
+    "kgmodule-utils[semantic,viz3d,mcp]>=0.37.0",
 ]
 
 [project.optional-dependencies]

@@ -1,0 +1,19 @@
+{
+  "name": "pycodekg",
+  "version": "0.31.0",
+  "description": "A tool to build a searchable knowledge graph from Python repositories",
+  "author": {
+    "name": "Eric G. Suchanek, PhD"
+  },
+  "homepage": "https://github.com/Flux-Frontiers/pycode_kg",
+  "repository": "https://github.com/Flux-Frontiers/pycode_kg",
+  "license": "Elastic-2.0",
+  "keywords": [
+    "knowledge-graph",
+    "code-analysis",
+    "ast",
+    "sqlite-vec",
+    "sqlite",
+    "semantic-search"
+  ]
+}
