@@ -3,6 +3,12 @@
 A practical reference for the nineteen MCP tools, with examples drawn from this codebase.
 All queries below work against the live `pycode_kg` knowledge graph.
 
+With the Claude Code plugin, each tool is named
+`mcp__plugin_pycodekg_pycodekg__<tool>`, for example
+`mcp__plugin_pycodekg_pycodekg__query`. Every tool and its parameters are
+listed in `plugin/skills/pycodekg/references/tools.md`, which is generated
+from the server.
+
 ---
 
 ## The Nineteen Tools at a Glance

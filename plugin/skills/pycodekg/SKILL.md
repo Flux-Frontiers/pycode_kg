@@ -301,4 +301,4 @@ Add this to `.gitignore` when installing PyCodeKG in a new repo. Commit snapshot
 
 ## Full Reference
 
-See `references/installation.md` for complete CLI flags, `.mcp.json` templates with full Copilot stack, gitignore recommendations, and query strategy guide.
+See `references/tools.md` for every MCP tool and its parameters, generated from the server. See `references/installation.md` for complete CLI flags, `.mcp.json` templates with full Copilot stack, gitignore recommendations, and query strategy guide.

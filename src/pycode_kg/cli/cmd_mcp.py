@@ -34,4 +34,6 @@ def _build_server(repo: Path, db: Path | None, vectors: Path | None, model: str 
     return build_server(repo, db, vectors, model)
 
 
-mcp_command = add_mcp_command(cli, _build_server)
+# package= is explicit: an editable install maps no import name to its
+# distribution, so kg_utils cannot find it for --write-plugin.
+mcp_command = add_mcp_command(cli, _build_server, package="pycode-kg")
