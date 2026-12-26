@@ -1,6 +1,6 @@
 # PyCodeKG Exercises
 
-Hands-on practice across all nineteen tools. Each exercise has a concrete call,
+Hands-on practice across all twenty tools. Each exercise has a concrete call,
 what to look for in the output, and a follow-up that builds on the result.
 
 Work against any Python repo. The examples below use `pycode_kg` itself — run

@@ -1,6 +1,6 @@
 # PyCodeKG Query Cheatsheet
 
-A practical reference for the nineteen MCP tools, with examples drawn from this codebase.
+A practical reference for the twenty MCP tools, with examples drawn from this codebase.
 All queries below work against the live `pycode_kg` knowledge graph.
 
 With the Claude Code plugin, each tool is named
@@ -11,7 +11,7 @@ from the server.
 
 ---
 
-## The Nineteen Tools at a Glance
+## The Twenty Tools at a Glance
 
 ### Core Tools
 
