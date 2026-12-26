@@ -10,8 +10,8 @@ The server answers the fleet's canonical tools -- ``stats``, ``query``,
 ``pack``, ``get_node``, ``neighbors`` -- under the same names as every other
 KG server, plus PyCodeKG's own code-graph tools (``callers``, ``explain``,
 ``centrality``, the CodeRank and snapshot tools, ...). ``query`` and ``pack``
-are PyCodeKG's richer versions of the canonical pair: hybrid reranking by
-default, a per-module cap, a ``paths`` filter and inferred-edge provenance.
+are PyCodeKG's richer versions of the canonical pair: a choice of
+ranking, a per-module cap, a ``paths`` filter and inferred-edge provenance.
 
 The tool list is not kept by hand anywhere. Each tool's docstring is its
 description, the server's instructions are generated from them, and::
@@ -194,7 +194,7 @@ def query(
     min_score: float = 0.0,
     max_per_module: int = 3,
     paths: str = "",
-    rerank_mode: str = "hybrid",
+    rerank_mode: str = "legacy",
     rerank_semantic_weight: float = 0.7,
     rerank_lexical_weight: float = 0.3,
     include_edge_provenance: bool = False,
@@ -214,10 +214,11 @@ def query(
     and module relationships; ``2`` traces dependencies broadly and may return
     many loosely related nodes.
 
-    **rerank_mode:** ``hybrid`` (default) blends vector similarity (70%) with
-    lexical overlap on name, qualname, module and docstring (30%), the best
-    overall; ``semantic`` ranks by vector score only; ``legacy`` orders by hop
-    distance first, for stable comparisons with older results.
+    **rerank_mode:** ``legacy`` (default) puts the seeds first, best match
+    first, then what expansion added; ``semantic`` ranks by vector score, so a
+    node ranks with the seed that led to it; ``hybrid`` blends that score (70%)
+    with lexical overlap on name, qualname, module and docstring (30%), which
+    ranked the right file lower in benchmarks on issue text.
 
     :param q: Natural-language query, e.g. "database connection setup".
     :param k: Semantic seed nodes (1-100, default 15).
@@ -231,7 +232,7 @@ def query(
         so one popular module cannot dominate a hop-1 expansion.
     :param paths: Comma-separated module path prefixes to keep, e.g.
         ``"src/pycode_kg"`` to leave out tests and scripts.
-    :param rerank_mode: ``hybrid`` (default), ``semantic`` or ``legacy``.
+    :param rerank_mode: ``legacy`` (default), ``semantic`` or ``hybrid``.
     :param rerank_semantic_weight: Semantic weight for ``hybrid`` (default 0.7).
     :param rerank_lexical_weight: Lexical weight for ``hybrid`` (default 0.3).
     :param include_edge_provenance: Annotate inferred edges with confidence
@@ -282,7 +283,7 @@ def pack(
     max_nodes: int = 15,
     min_score: float = 0.0,
     max_per_module: int = 3,
-    rerank_mode: str = "hybrid",
+    rerank_mode: str = "legacy",
     rerank_semantic_weight: float = 0.7,
     rerank_lexical_weight: float = 0.3,
     missing_lineno_policy: str = "cap_or_skip",
@@ -308,7 +309,7 @@ def pack(
     :param max_nodes: Most snippets (default 15).
     :param min_score: Minimum semantic score for a seed, 0.0-1.0.
     :param max_per_module: Most nodes from one module (default 3; 0 disables).
-    :param rerank_mode: ``hybrid`` (default), ``semantic`` or ``legacy``.
+    :param rerank_mode: ``legacy`` (default), ``semantic`` or ``hybrid``.
     :param rerank_semantic_weight: Semantic weight for ``hybrid`` (default 0.7).
     :param rerank_lexical_weight: Lexical weight for ``hybrid`` (default 0.3).
     :param missing_lineno_policy: ``cap_or_skip`` (default) falls back to a
