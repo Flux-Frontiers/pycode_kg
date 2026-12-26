@@ -20,6 +20,10 @@ Note: older entries preserve the API names used at that release (for example com
 
 ### Changed
 
+- `query` and `pack` follow a call to its definition in another file. A call
+  into another file ends at a `sym:` stub, and expansion used to stop there,
+  so the default `hop=1` never reached a file the seeds were not already in.
+  Callers in other files are still left to `callers()`.
 - The README quick-start and `docs/INSTALLATION.md` install `pycodekg` as a
   global tool with `uv tool install pycode-kg`, the copy the Claude Code plugin
   runs. `pip install pycode-kg` stays as the path for library use.
