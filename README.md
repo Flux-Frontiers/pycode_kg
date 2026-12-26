@@ -94,7 +94,14 @@ In Claude Code, install the `pycodekg` plugin instead of editing `.mcp.json`. It
 /plugin install pycodekg@flux-frontiers
 ```
 
-Turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get each release. Details: [docs/INSTALLATION.md](docs/INSTALLATION.md#claude-code-plugin).
+The same plugin installs in Codex:
+
+```bash
+codex plugin marketplace add Flux-Frontiers/KGRAG
+codex plugin add pycodekg@flux-frontiers
+```
+
+In Claude Code, turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get each release. Details: [docs/INSTALLATION.md](docs/INSTALLATION.md#claude-code-plugin).
 
 The agent benefit isn't subtle. Tools like `pack` return *actual source* with line numbers and surrounding context; `callers` returns the *real* fan-in resolved across import aliases, not a regex's best guess. The agent stops fabricating function signatures and starts citing them. Multi-step workflows — *"find the auth path, list its callers, summarize what changes if I rename it"* — collapse from dozens of `grep`s and file reads into a handful of source-grounded calls.
 

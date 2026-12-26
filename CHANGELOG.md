@@ -9,6 +9,15 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Added
+
+- The `pycodekg` plugin also installs in Codex, from the same
+  `flux-frontiers` marketplace.
+
+### Changed
+
+- Requires `kgmodule-utils>=0.40.0`, for the generated Codex files.
+
 ## [0.33.0] - 2026-12-26
 
 ### Added

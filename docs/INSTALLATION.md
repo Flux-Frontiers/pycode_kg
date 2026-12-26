@@ -263,8 +263,27 @@ It starts the server for the open project and adds the `pycodekg` and
 
 Under the plugin, tools are named `mcp__plugin_pycodekg_pycodekg__<tool>`
 and skills `pycodekg:pycodekg`. Remove any `pycodekg` entry from the
-project's `.mcp.json`, or Claude Code starts the server twice. The server
-starts only in a folder with a built graph (`pycodekg build`).
+project's `.mcp.json`, or Claude Code starts the server twice. In a folder
+with no graph, the server starts and each tool call returns an error until
+you run `pycodekg build`.
+
+### Codex plugin
+
+The same plugin installs in Codex, with the same server and skills. Install
+the tool globally as above, then:
+
+```bash
+codex plugin marketplace add Flux-Frontiers/KGRAG
+codex plugin add pycodekg@flux-frontiers
+```
+
+Remove any `[mcp_servers.pycodekg]` entry from `.codex/config.toml`: it
+takes precedence over the plugin's server. The plugin forwards
+`PYCODEKG_REPO`, `KG_EMBED_DEVICE` and `KGRAG_MODEL_DIR` from your
+environment. To get a new release, run `codex plugin marketplace upgrade`,
+then `codex plugin add pycodekg@flux-frontiers` again.
+
+### Regenerating the plugin
 
 To regenerate the plugin's files after changing a tool, run
 `pycodekg mcp --write-plugin plugin` from the repo root;

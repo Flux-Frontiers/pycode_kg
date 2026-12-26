@@ -174,7 +174,8 @@ dependencies = [
     # so pack() never serves a source file edited since the build.
     # 0.35.0: KGModule takes embedder=, which PyCodeKG passes on.
     # 0.37.0: `pycodekg mcp --write-plugin`, which generates plugin/.
-    "kgmodule-utils[semantic,viz3d,mcp]>=0.37.0",
+    # 0.40.0: --write-plugin also writes the Codex manifest and MCP config.
+    "kgmodule-utils[semantic,viz3d,mcp]>=0.40.0",
 ]
 
 [project.optional-dependencies]
