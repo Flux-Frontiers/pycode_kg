@@ -120,7 +120,7 @@ Return node and edge counts broken down by kind and relation.
 
 ---
 
-### `query(q, k, hop, rels, include_symbols, max_nodes, min_score, max_per_module)`
+### `query(q, k, hop, rels, include_symbols, max_nodes, min_score, max_per_module, channels)`
 
 Hybrid semantic + structural query. Returns ranked nodes and edges as JSON.
 
@@ -138,12 +138,13 @@ Hybrid semantic + structural query. Returns ranked nodes and edges as JSON.
 | `max_nodes` | `int` | `25` | Maximum nodes to return |
 | `min_score` | `float` | `0.0` | Minimum seed score (`score = 1 - distance`, clamped to `[0,1]`) |
 | `max_per_module` | `int` | `0` | Maximum returned nodes per module (`0` disables the cap) |
+| `channels` | `str` | `"dense"` | Seed source: `dense` (vectors over names and docstrings), `lexical` (words in the source, no embedding model) or `hybrid` (both, fused by rank) |
 
 **Returns:** JSON with keys: `query`, `seeds`, `expanded_nodes`, `returned_nodes`, `hop`, `rels`, `nodes`, `edges`.
 
 ---
 
-### `pack(q, k, hop, rels, include_symbols, context, max_lines, max_nodes, min_score, max_per_module)`
+### `pack(q, k, hop, rels, include_symbols, context, max_lines, max_nodes, min_score, max_per_module, channels)`
 
 Hybrid query + source-grounded snippet extraction. Returns a Markdown context pack.
 
@@ -163,6 +164,7 @@ Hybrid query + source-grounded snippet extraction. Returns a Markdown context pa
 | `max_nodes` | `int` | `50` | Maximum nodes in the pack |
 | `min_score` | `float` | `0.0` | Minimum seed score (`score = 1 - distance`, clamped to `[0,1]`) |
 | `max_per_module` | `int` | `0` | Maximum returned nodes per module (`0` disables the cap) |
+| `channels` | `str` | `"dense"` | Seed source: `dense` (vectors over names and docstrings), `lexical` (words in the source, no embedding model) or `hybrid` (both, fused by rank) |
 
 **Returns:** Markdown string with ranked, deduplicated code snippets and line numbers.
 

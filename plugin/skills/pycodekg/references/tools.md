@@ -15,10 +15,11 @@ cheap first call of a session.
 
 Hybrid semantic + structural search: ranked code nodes and the edges among them.
 
-Seeds on vector similarity, then expands through the graph. Use ``pack``
-instead when you want the source itself.
+Seeds on vector similarity, or on keywords in the source code with
+``channels``, then expands through the graph. Use ``pack`` instead when
+you want the source itself.
 
-**hop:** ``0`` is pure semantic search, highest precision, best for
+**hop:** ``0`` returns the seeds alone, highest precision, best for
 concept lookup ("find the retry logic"); ``1`` (default) adds call chains
 and module relationships; ``2`` traces dependencies broadly and may return
 many loosely related nodes.
@@ -45,6 +46,10 @@ distance first, for stable comparisons with older results.
 :param rerank_lexical_weight: Lexical weight for ``hybrid`` (default 0.3).
 :param include_edge_provenance: Annotate inferred edges with confidence
     and resolution metadata.
+:param channels: Where seeds come from: ``dense`` (default) matches meaning
+    against names and docstrings; ``lexical`` matches words in the source,
+    such as an identifier or error message, and never loads the embedding
+    model; ``hybrid`` uses both, reaching more files with more noise.
 
 Parameters:
 
@@ -61,6 +66,7 @@ Parameters:
 - `rerank_semantic_weight` (number, default `0.7`)
 - `rerank_lexical_weight` (number, default `0.3`)
 - `include_edge_provenance` (boolean, default `false`)
+- `channels` (string, default `"dense"`)
 
 ## `pack`
 
@@ -88,6 +94,10 @@ missing line metadata. Same search and ``rerank_mode`` as ``query``.
     uncapped behaviour.
 :param include_edge_provenance: Annotate inferred edges with confidence
     and resolution metadata.
+:param channels: Where seeds come from: ``dense`` (default) matches meaning
+    against names and docstrings; ``lexical`` matches words in the source,
+    such as an identifier or error message, and never loads the embedding
+    model; ``hybrid`` uses both, reaching more files with more noise.
 
 Parameters:
 
@@ -106,6 +116,7 @@ Parameters:
 - `rerank_lexical_weight` (number, default `0.3`)
 - `missing_lineno_policy` (string, default `"cap_or_skip"`)
 - `include_edge_provenance` (boolean, default `false`)
+- `channels` (string, default `"dense"`)
 
 ## `get_node`
 

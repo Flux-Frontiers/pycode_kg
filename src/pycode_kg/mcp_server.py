@@ -172,6 +172,8 @@ PREAMBLE = (
     "→ explain_rank(node_id, q='...')\n"
     "- **Global importance**: rank_nodes(top=25) → explain_rank; "
     "rank_nodes(persist_metric='coderank_global') to keep the scores\n\n"
+    "query and pack search names and docstrings. For words that appear only inside the source, "
+    "such as a config key or error message, use channels='lexical'.\n\n"
     "For a precision query on a concept you know well, query(min_score=0.5) filters out "
     "incidental docstring mentions."
 )
@@ -196,16 +198,18 @@ def query(
     rerank_semantic_weight: float = 0.7,
     rerank_lexical_weight: float = 0.3,
     include_edge_provenance: bool = False,
+    channels: str = "dense",
     *,
     ctx: Context,
 ) -> dict[str, Any]:
     """
     Hybrid semantic + structural search: ranked code nodes and the edges among them.
 
-    Seeds on vector similarity, then expands through the graph. Use ``pack``
-    instead when you want the source itself.
+    Seeds on vector similarity, or on keywords in the source code with
+    ``channels``, then expands through the graph. Use ``pack`` instead when
+    you want the source itself.
 
-    **hop:** ``0`` is pure semantic search, highest precision, best for
+    **hop:** ``0`` returns the seeds alone, highest precision, best for
     concept lookup ("find the retry logic"); ``1`` (default) adds call chains
     and module relationships; ``2`` traces dependencies broadly and may return
     many loosely related nodes.
@@ -232,9 +236,14 @@ def query(
     :param rerank_lexical_weight: Lexical weight for ``hybrid`` (default 0.3).
     :param include_edge_provenance: Annotate inferred edges with confidence
         and resolution metadata.
+    :param channels: Where seeds come from: ``dense`` (default) matches meaning
+        against names and docstrings; ``lexical`` matches words in the source,
+        such as an identifier or error message, and never loads the embedding
+        model; ``hybrid`` uses both, reaching more files with more noise.
     """
     result = kg_from(ctx).query(
         q,
+        channels=channels,
         k=k,
         hop=hop,
         rels=tuple(rels) if rels else DEFAULT_RELS,
@@ -278,6 +287,7 @@ def pack(
     rerank_lexical_weight: float = 0.3,
     missing_lineno_policy: str = "cap_or_skip",
     include_edge_provenance: bool = False,
+    channels: str = "dense",
     *,
     ctx: Context,
 ) -> str:
@@ -306,9 +316,14 @@ def pack(
         uncapped behaviour.
     :param include_edge_provenance: Annotate inferred edges with confidence
         and resolution metadata.
+    :param channels: Where seeds come from: ``dense`` (default) matches meaning
+        against names and docstrings; ``lexical`` matches words in the source,
+        such as an identifier or error message, and never loads the embedding
+        model; ``hybrid`` uses both, reaching more files with more noise.
     """
     result = kg_from(ctx).pack(
         q,
+        channels=channels,
         k=k,
         hop=hop,
         rels=tuple(rels) if rels else DEFAULT_RELS,
