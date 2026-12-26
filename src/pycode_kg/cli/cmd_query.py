@@ -20,9 +20,18 @@ import click
 from pycode_kg.cli.main import cli
 from pycode_kg.cli.options import model_option, sqlite_option, vectors_option
 from pycode_kg.kg import PyCodeKG
+from pycode_kg.lexical import CHANNELS
 from pycode_kg.store import DEFAULT_RELS
 
 _DEFAULT_RELS_STR = ",".join(DEFAULT_RELS)
+
+_channels_option = click.option(
+    "--channels",
+    type=click.Choice(CHANNELS),
+    default="dense",
+    show_default=True,
+    help="Seed from vectors (dense), keywords in the source (lexical), or both (hybrid).",
+)
 
 
 @cli.command("query")
@@ -30,6 +39,7 @@ _DEFAULT_RELS_STR = ",".join(DEFAULT_RELS)
 @sqlite_option
 @vectors_option
 @model_option
+@_channels_option
 @click.option("--k", type=int, default=8, show_default=True, help="Top-k semantic hits.")
 @click.option("--hop", type=int, default=1, show_default=True, help="Graph expansion hops.")
 @click.option(
@@ -44,6 +54,7 @@ def query(
     sqlite: str,
     vectors: str,
     model: str,
+    channels: str,
     k: int,
     hop: int,
     rels: str,
@@ -59,6 +70,7 @@ def query(
     :param sqlite: Path to the SQLite graph database.
     :param vectors: Path to the sqlite-vec vector store.
     :param model: Sentence-transformer embedding model name.
+    :param channels: Where seeds come from: ``dense``, ``lexical`` or ``hybrid``.
     :param k: Number of semantic seed nodes (default 8).
     :param hop: Graph expansion hops from each seed (default 1).
     :param rels: Comma-separated edge types to follow during expansion.
@@ -78,6 +90,7 @@ def query(
 
     result = kg.query(
         query_text,
+        channels=channels,
         k=k,
         hop=hop,
         rels=rels_tuple,
@@ -99,6 +112,7 @@ def query(
 @sqlite_option
 @vectors_option
 @model_option
+@_channels_option
 @click.option("--k", type=int, default=8, show_default=True, help="Top-k semantic hits.")
 @click.option("--hop", type=int, default=1, show_default=True, help="Graph expansion hops.")
 @click.option(
@@ -140,6 +154,7 @@ def pack(
     sqlite: str,
     vectors: str,
     model: str,
+    channels: str,
     k: int,
     hop: int,
     rels: str,
@@ -160,6 +175,7 @@ def pack(
     :param sqlite: Path to the SQLite graph database.
     :param vectors: Path to the sqlite-vec vector store.
     :param model: Sentence-transformer embedding model name.
+    :param channels: Where seeds come from: ``dense``, ``lexical`` or ``hybrid``.
     :param k: Number of semantic seed nodes (default 8).
     :param hop: Graph expansion hops from each seed (default 1).
     :param rels: Comma-separated edge types to follow during expansion.
@@ -180,6 +196,7 @@ def pack(
 
     snippet_pack = kg.pack(
         query_text,
+        channels=channels,
         k=k,
         hop=hop,
         rels=rels_tuple,

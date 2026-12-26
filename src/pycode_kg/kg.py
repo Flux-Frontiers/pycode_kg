@@ -18,10 +18,15 @@ License: Elastic 2.0
 
 from __future__ import annotations
 
+from collections.abc import Generator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
+from typing import Any, cast
 
 from pycode_kg.graph import CodeGraph
-from pycode_kg.index import Embedder
+from pycode_kg.index import Embedder, SemanticIndex
+from pycode_kg.lexical import CHANNELS, ChannelIndex, has_lexical_index
 from pycode_kg.module.base import KGModule
 from pycode_kg.module.extractor import KGExtractor, PyCodeKGExtractor
 from pycode_kg.module.types import (
@@ -56,6 +61,11 @@ _PYCODEKG_KIND_PRIORITY: dict[str, int] = {
     "module": 3,
     "symbol": 4,
 }
+
+
+# The query being seeded and its channels, set only while query() or pack()
+# runs. A context variable, because one server thread must not see another's.
+_SEEDING: ContextVar[tuple[str, str] | None] = ContextVar("pycodekg_seeding", default=None)
 
 
 # ---------------------------------------------------------------------------
@@ -168,6 +178,65 @@ class PyCodeKG(KGModule):
             return analyzer.to_markdown()
         except Exception as exc:  # noqa: BLE001
             return f"# PyCodeKG Analysis\n\nAnalysis failed: {exc}\n"
+
+    # ------------------------------------------------------------------
+    # Search channels
+    # ------------------------------------------------------------------
+
+    @property
+    def index(self) -> SemanticIndex:
+        """The vector index, or a view over the chosen channels during a search."""
+        request = _SEEDING.get()
+        if request is None:
+            return super().index
+        view = ChannelIndex(lambda: super(PyCodeKG, self).index, self.store, *request)
+        return cast(SemanticIndex, view)
+
+    @contextmanager
+    def _seeding(self, q: str, channels: str) -> Generator[None]:
+        """Make :attr:`index` seed from *channels* inside the ``with`` block.
+
+        :param q: The query as typed.
+        :param channels: One of :data:`~pycode_kg.lexical.CHANNELS`.
+        :raises ValueError: If *channels* is unknown, or is ``"lexical"`` on a
+            graph built without a keyword index.
+        """
+        if channels not in CHANNELS:
+            raise ValueError(f"channels must be one of {', '.join(CHANNELS)}; got {channels!r}")
+        if channels != "dense" and not has_lexical_index(self.store):
+            if channels == "lexical":
+                raise ValueError("this graph has no keyword index; run `pycodekg build` again")
+            channels = "dense"
+        token = _SEEDING.set((q, channels) if channels != "dense" else None)
+        try:
+            yield
+        finally:
+            _SEEDING.reset(token)
+
+    def query(self, q: str, *, channels: str = "dense", **kwargs: Any) -> QueryResult:
+        """Search the graph: seed, then expand along its edges.
+
+        :param q: Natural-language query, or code: an identifier, an error message.
+        :param channels: ``"dense"`` (default) seeds from vectors; ``"lexical"``
+            from keywords in the source code, without loading the model;
+            ``"hybrid"`` from both, fused by rank. A graph built without a
+            keyword index answers ``"hybrid"`` as ``"dense"``.
+        :param kwargs: Passed to :meth:`kg_utils.pipeline.KGModule.query`.
+        :return: :class:`~kg_utils.types.QueryResult`.
+        """
+        with self._seeding(q, channels):
+            return super().query(q, **kwargs)
+
+    def pack(self, q: str, *, channels: str = "dense", **kwargs: Any) -> SnippetPack:
+        """Search the graph and return source snippets.
+
+        :param q: Natural-language query, or code: an identifier, an error message.
+        :param channels: Where seeds come from; see :meth:`query`.
+        :param kwargs: Passed to :meth:`kg_utils.pipeline.KGModule.pack`.
+        :return: :class:`~kg_utils.types.SnippetPack`.
+        """
+        with self._seeding(q, channels):
+            return super().pack(q, **kwargs)
 
     # ------------------------------------------------------------------
     # Python-specific overrides

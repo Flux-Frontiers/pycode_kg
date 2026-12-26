@@ -9,6 +9,15 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Added
+
+- Keyword search over source code. `query` and `pack` take `channels` in
+  Python, on the command line (`--channels`) and over MCP: `dense`, the
+  default, searches as before; `lexical` ranks nodes by BM25 over their own
+  source and never loads the embedding model; `hybrid` fuses the two by rank.
+  Every build now writes the keyword index into `graph.sqlite`. On an older
+  graph, `lexical` asks for a rebuild and `hybrid` searches as `dense`.
+
 ### Changed
 
 - The README quick-start and `docs/INSTALLATION.md` install `pycodekg` as a

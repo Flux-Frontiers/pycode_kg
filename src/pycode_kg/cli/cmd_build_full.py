@@ -33,6 +33,7 @@ from pycode_kg.index import (
     SentenceTransformerEmbedder,
     suppress_ingestion_logging,
 )
+from pycode_kg.lexical import build_lexical_index
 from pycode_kg.module.extractor import EdgeSpec, NodeSpec, PyCodeKGExtractor
 from pycode_kg.resolution import resolve_symbols_pruned
 from pycode_kg.store import GraphStore
@@ -140,6 +141,7 @@ def _run_pipeline(
     store = GraphStore(db_path)
     store.write(node_specs, edge_specs, wipe=wipe)
     resolved = resolve_symbols_pruned(store)
+    build_lexical_index(store, repo_root)
     # Hash each source file so pack() omits snippets from files edited since
     # this build (kg_utils 0.32.0, sweep item 97).
     store.record_sources(repo_root)

@@ -126,6 +126,14 @@ query("error handling exception", hop=2)
 
 `hop=2` follows edges two levels out from each seed. Useful when the entry point is one hop away from the interesting logic.
 
+### Search the source text
+
+```python
+query("quota ledger exhausted", channels="lexical")
+```
+
+The default, `channels="dense"`, sees names, paths and docstrings. `lexical` ranks nodes by the words in their source, so it finds an error message, config key or identifier used only inside a body, and it never loads the embedding model. `hybrid` fuses the two. Module-level code outside any function or class is not indexed.
+
 ### Filter weak semantic seeds
 
 ```python
