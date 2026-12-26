@@ -36,6 +36,7 @@ from pycode_kg.module.types import (
     SnippetPack,
 )
 from pycode_kg.pycodekg import DEFAULT_MODEL
+from pycode_kg.store import CodeStore, GraphStore
 
 # ---------------------------------------------------------------------------
 # Re-export result types for backwards compatibility
@@ -178,6 +179,13 @@ class PyCodeKG(KGModule):
             return analyzer.to_markdown()
         except Exception as exc:  # noqa: BLE001
             return f"# PyCodeKG Analysis\n\nAnalysis failed: {exc}\n"
+
+    @property
+    def store(self) -> GraphStore:
+        """The graph store, lazily opened, whose expansion crosses files."""
+        if self._store is None:
+            self._store = CodeStore(self.db_path)
+        return self._store
 
     # ------------------------------------------------------------------
     # Search channels
