@@ -1,17 +1,17 @@
 > **Analysis Report Metadata**
-> - **Generated:** 2026-12-19T20:32:40Z
-> - **Version:** pycode-kg 0.32.0
-> - **Commit:** bdff084 (release/0.32.0)
-> - **Index freshness:** [WARN] 10 uncommitted change(s) — the index may not reflect current file contents; line numbers and edge counts can drift. Re-run `pycodekg build` before trusting them.
-> - **Platform:** macOS 27.3 | arm64 (arm) | turing | Python 3.12.16
-> - **Graph:** 6892 nodes · 5557 edges (404 meaningful)
+> - **Generated:** 2026-12-26T19:26:05Z
+> - **Version:** pycode-kg 0.33.0
+> - **Commit:** eae886e (claude/project-thread-h1y8o7)
+> - **Index freshness:** [OK] working tree clean
+> - **Platform:** Linux 6.18.44-fc-v5705 | x86_64 (x86_64) | vm | Python 3.12.3
+> - **Graph:** 7122 nodes · 5728 edges (422 meaningful)
 > - **Included directories:** src
 > - **Excluded directories:** none
-> - **Elapsed time:** 2s
+> - **Elapsed time:** 6s
 
 # pycode_kg Analysis
 
-**Generated:** 2026-12-19 20:32:40 UTC
+**Generated:** 2026-12-26 19:26:05 UTC
 
 ---
 
@@ -21,14 +21,14 @@ This report provides a comprehensive architectural analysis of the **pycode_kg**
 
 | Overall Quality | Grade | Score |
 | :--- | :--- | :--- |
-| [B] **Good** | **B** | 81.3 / 100 |
+| [B] **Good** | **B** | 82.2 / 100 |
 
 Score components:
 
 | Component | Points | Max | Basis |
 | :--- | ---: | ---: | :--- |
-| Docstring coverage | 40.0 | 40 | 94.6% documented (full marks at 90%) |
-| Dead code | 6.3 | 25 | 13 candidates / 348 definitions scanned (3.7%; zero points at 5%) |
+| Docstring coverage | 40.0 | 40 | 94.3% documented (full marks at 90%) |
+| Dead code | 7.2 | 25 | 13 candidates / 365 definitions scanned (3.6%; zero points at 5%) |
 | High fan-out | 20.0 | 20 | 0 orchestrator(s); −4 pts each |
 | Circular dependencies | 15.0 | 15 | 0 cycle(s); −5 pts each |
 
@@ -38,24 +38,24 @@ Score components:
 
 | Metric | Value |
 | :--- | :--- |
-| **Total Nodes** | 6892 |
-| **Total Edges** | 5557 |
-| **Modules** | 56 (of 56 total) |
-| **Functions** | 174 |
-| **Classes** | 31 |
-| **Methods** | 143 |
+| **Total Nodes** | 7122 |
+| **Total Edges** | 5728 |
+| **Modules** | 57 (of 57 total) |
+| **Functions** | 179 |
+| **Classes** | 33 |
+| **Methods** | 153 |
 
 ### Edge Distribution
 
 | Relationship Type | Count |
 | :--- | ---: |
-| CALLS | 2375 |
-| CONTAINS | 348 |
-| IMPORTS | 501 |
-| ATTR_ACCESS | 2202 |
-| INHERITS | 10 |
+| CALLS | 2447 |
+| CONTAINS | 365 |
+| IMPORTS | 531 |
+| ATTR_ACCESS | 2248 |
+| INHERITS | 11 |
 
-_Excludes 121 `RESOLVES_TO` edges: internal symbol-stub resolutions, not relationships between two pieces of code. This table therefore does not sum to Total Edges._
+_Excludes 126 `RESOLVES_TO` edges: internal symbol-stub resolutions, not relationships between two pieces of code. This table therefore does not sum to Total Edges._
 
 ---
 
@@ -98,7 +98,7 @@ No extreme high fan-out functions detected. Well-balanced architecture.
 
 ## Module Architecture
 
-Top modules by dependency coupling and cohesion (showing 10 of 56 with activity).
+Top modules by dependency coupling and cohesion (showing 10 of 57 with activity).
 Cohesion = incoming / (incoming + outgoing + 1); higher = more internally focused.  Modules with no in-repo callers are externally driven (MCP router, CLI, GUI event loop) — their 0.00 cohesion is expected, not a coupling problem.
 
 | Module | Functions | Classes | Incoming | Outgoing | Cohesion | Note |
@@ -110,9 +110,9 @@ Cohesion = incoming / (incoming + outgoing + 1); higher = more internally focuse
 | `src/pycode_kg/architecture.py` | 0 | 4 | 1 | 0 | 0.50 |  |
 | `src/pycode_kg/app.py` | 14 | 0 | 0 | 2 | 0.00 | externally driven |
 | `src/pycode_kg/analysis/centrality.py` | 1 | 5 | 3 | 0 | 0.75 |  |
+| `src/pycode_kg/kg.py` | 0 | 1 | 6 | 6 | 0.46 |  |
 | `src/pycode_kg/ranking/coderank.py` | 12 | 1 | 1 | 0 | 0.50 |  |
 | `src/pycode_kg/pycodekg.py` | 8 | 2 | 3 | 2 | 0.50 |  |
-| `src/pycode_kg/snapshots.py` | 4 | 3 | 6 | 0 | 0.86 |  |
 
 ---
 
@@ -159,11 +159,11 @@ Docstring coverage directly determines semantic retrieval quality. Nodes without
 
 | Kind | Documented | Total | Coverage |
 | :--- | ---: | ---: | :--- |
-| `function` | 159 | 174 | [OK] 91.4% |
-| `method` | 138 | 143 | [OK] 96.5% |
-| `class` | 29 | 31 | [OK] 93.5% |
-| `module` | 56 | 56 | [OK] 100.0% |
-| **total** | **382** | **404** | **[OK] 94.6%** |
+| `function` | 164 | 179 | [OK] 91.6% |
+| `method` | 146 | 153 | [OK] 95.4% |
+| `class` | 31 | 33 | [OK] 93.9% |
+| `module` | 57 | 57 | [OK] 100.0% |
+| **total** | **398** | **422** | **[OK] 94.3%** |
 
 ---
 
@@ -173,21 +173,21 @@ Weighted PageRank aggregated by module — reveals architectural spine. Cross-mo
 
 | Rank | Score | Members | Module |
 | ---: | ---: | ---: | :--- |
-| 1 | 0.111527 | 57 | `src/pycode_kg/viz3d.py` |
-| 2 | 0.093323 | 54 | `src/pycode_kg/pycodekg_thorough_analysis.py` |
-| 3 | 0.089041 | 24 | `src/pycode_kg/mcp_server.py` |
-| 4 | 0.065195 | 11 | `src/pycode_kg/pycodekg.py` |
-| 5 | 0.051264 | 14 | `src/pycode_kg/analysis/centrality.py` |
-| 6 | 0.049063 | 11 | `src/pycode_kg/snapshots.py` |
-| 7 | 0.040883 | 20 | `src/pycode_kg/visitor.py` |
-| 8 | 0.037644 | 18 | `src/pycode_kg/architecture.py` |
-| 9 | 0.034372 | 4 | `src/pycode_kg/graph_html.py` |
-| 10 | 0.032470 | 14 | `src/pycode_kg/ranking/coderank.py` |
-| 11 | 0.032122 | 9 | `src/pycode_kg/graph.py` |
-| 12 | 0.023411 | 15 | `src/pycode_kg/app.py` |
-| 13 | 0.021963 | 3 | `src/pycode_kg/ranking/cli_rank.py` |
-| 14 | 0.021052 | 9 | `src/pycode_kg/kg.py` |
-| 15 | 0.020440 | 7 | `src/pycode_kg/module/extractor.py` |
+| 1 | 0.110355 | 57 | `src/pycode_kg/viz3d.py` |
+| 2 | 0.092198 | 54 | `src/pycode_kg/pycodekg_thorough_analysis.py` |
+| 3 | 0.064255 | 11 | `src/pycode_kg/pycodekg.py` |
+| 4 | 0.050702 | 14 | `src/pycode_kg/analysis/centrality.py` |
+| 5 | 0.048547 | 11 | `src/pycode_kg/snapshots.py` |
+| 6 | 0.046477 | 24 | `src/pycode_kg/mcp_server.py` |
+| 7 | 0.040415 | 20 | `src/pycode_kg/visitor.py` |
+| 8 | 0.037248 | 18 | `src/pycode_kg/architecture.py` |
+| 9 | 0.034011 | 4 | `src/pycode_kg/graph_html.py` |
+| 10 | 0.032206 | 14 | `src/pycode_kg/kg.py` |
+| 11 | 0.032127 | 14 | `src/pycode_kg/ranking/coderank.py` |
+| 12 | 0.031635 | 10 | `src/pycode_kg/lexical.py` |
+| 13 | 0.031108 | 9 | `src/pycode_kg/graph.py` |
+| 14 | 0.023165 | 15 | `src/pycode_kg/app.py` |
+| 15 | 0.021732 | 3 | `src/pycode_kg/ranking/cli_rank.py` |
 
 ---
 
@@ -204,7 +204,7 @@ Weighted PageRank aggregated by module — reveals architectural spine. Cross-mo
 
 - Well-structured with 15 core functions identified
 - No god objects or god functions detected
-- Good docstring coverage: 94.6% of functions/methods/classes/modules documented
+- Good docstring coverage: 94.3% of functions/methods/classes/modules documented
 
 ---
 
@@ -227,7 +227,7 @@ Weighted PageRank aggregated by module — reveals architectural spine. Cross-mo
 
 ## Inheritance Hierarchy
 
-**10** INHERITS edges across **10** classes. Max depth: **1**.
+**11** INHERITS edges across **11** classes. Max depth: **1**.
 
 | Class | Module | Depth | Parents | Children |
 | :--- | :--- | ---: | ---: | ---: |
@@ -237,6 +237,7 @@ Weighted PageRank aggregated by module — reveals architectural spine. Cross-mo
 | `PyCodeKGExtractor` | src/pycode_kg/module/extractor.py | 0 | 1 | 0 |
 | `CodeTreeLayout` | src/pycode_kg/scene3d.py | 0 | 1 | 0 |
 | `SnapshotManager` | src/pycode_kg/snapshots.py | 0 | 1 | 0 |
+| `CodeStore` | src/pycode_kg/store.py | 0 | 1 | 0 |
 | `PyCodeKGVisitor` | src/pycode_kg/visitor.py | 0 | 1 | 0 |
 | `DocstringPopup` | src/pycode_kg/viz3d.py | 0 | 1 | 0 |
 | `KGVisualizer` | src/pycode_kg/viz3d.py | 0 | 1 | 0 |
@@ -246,17 +247,18 @@ Weighted PageRank aggregated by module — reveals architectural spine. Cross-mo
 
 ## Snapshot History
 
-Recent snapshots in reverse chronological order. Δ columns show change vs. the immediately preceding snapshot.  3 unchanged snapshot(s) elided.
+Recent snapshots in reverse chronological order. Δ columns show change vs. the immediately preceding snapshot.  2 unchanged snapshot(s) elided.
 
 | # | Timestamp | Branch | Version | Nodes | Edges | Coverage | Δ Nodes | Δ Edges | Δ Coverage |
 | ---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2026-12-10 17:27:56 | main | 0.31.0 | 6892 | 5557 | 94.6% (382/404) | +1 | +1 | +0.0% |
-| 2 | 2026-11-25 00:09:30 | main | 0.30.0 | 6891 | 5556 | 94.6% (382/404) | +3 | +4 | +0.0% |
-| 5 | 2026-11-01 05:10:53 | main | 0.29.1 | 6888 | 5552 | 94.6% (382/404) | +1 | -789 | +0.0% |
-| 6 | 2026-10-26 04:00:08 | feat/mcp-server-base | 0.29.0 | 6887 | 6341 | 94.6% (382/404) | -56 | -87 | -0.5% |
-| 7 | 2026-10-15 12:53:46 | main | 0.28.2 | 6943 | 6428 | 95.1% (387/407) | +19 | +16 | +0.0% |
-| 8 | 2026-09-24 01:19:57 | main | 0.28.1 | 6924 | 6412 | 95.1% (386/406) | +14 | +12 | +0.0% |
-| 9 | 2026-09-21 00:09:46 | main | 0.28.0 | 6910 | 6400 | 95.1% (386/406) | +6 | +5 | +0.0% |
+| 1 | 2026-12-19 20:32:43 | release/0.32.0 | 0.32.0 | 6892 | 5557 | 94.6% (382/404) | +0 | +0 | +0.0% |
+| 2 | 2026-12-10 17:27:56 | main | 0.31.0 | 6892 | 5557 | 94.6% (382/404) | +1 | +1 | +0.0% |
+| 3 | 2026-11-25 00:09:30 | main | 0.30.0 | 6891 | 5556 | 94.6% (382/404) | +3 | +4 | +0.0% |
+| 6 | 2026-11-01 05:10:53 | main | 0.29.1 | 6888 | 5552 | 94.6% (382/404) | +1 | -789 | +0.0% |
+| 7 | 2026-10-26 04:00:08 | feat/mcp-server-base | 0.29.0 | 6887 | 6341 | 94.6% (382/404) | -56 | -87 | -0.5% |
+| 8 | 2026-10-15 12:53:46 | main | 0.28.2 | 6943 | 6428 | 95.1% (387/407) | +19 | +16 | +0.0% |
+| 9 | 2026-09-24 01:19:57 | main | 0.28.1 | 6924 | 6412 | 95.1% (386/406) | +14 | +12 | +0.0% |
+| 10 | 2026-09-21 00:09:46 | main | 0.28.0 | 6910 | 6400 | 95.1% (386/406) | +6 | +5 | +0.0% |
 
 ---
 
@@ -320,26 +322,26 @@ Weighted PageRank over CALLS + IMPORTS + INHERITS edges (test paths excluded). S
 
 | Rank | Score | Kind | Name | Module |
 | ---: | ---: | :--- | :--- | :--- |
-| 1 | 0.000524 | method | `CodeGraph.extract()` | src/pycode_kg/graph.py |
-| 2 | 0.000480 | function | `expr_to_name()` | src/pycode_kg/pycodekg.py |
-| 3 | 0.000374 | function | `_load_dir_list()` | src/pycode_kg/config.py |
-| 4 | 0.000327 | method | `PyCodeKGVisitor._get_node_id()` | src/pycode_kg/visitor.py |
-| 5 | 0.000327 | method | `PyCodeKGVisitor._add_edge()` | src/pycode_kg/visitor.py |
-| 6 | 0.000311 | function | `_own_scope_nodes()` | src/pycode_kg/pycodekg.py |
-| 7 | 0.000295 | function | `_run_pipeline()` | src/pycode_kg/cli/cmd_build_full.py |
-| 8 | 0.000289 | function | `_format_table()` | src/pycode_kg/cli/cmd_centrality.py |
-| 9 | 0.000266 | method | `PyCodeKGVisitor._add_var_edge()` | src/pycode_kg/visitor.py |
-| 10 | 0.000262 | function | `_load_store()` | src/pycode_kg/app.py |
-| 11 | 0.000256 | method | `SnapshotManager._collect_module_node_counts()` | src/pycode_kg/snapshots.py |
-| 12 | 0.000253 | function | `load_snapshots_timeline()` | src/pycode_kg/viz3d_timeline.py |
-| 13 | 0.000250 | function | `_annotation_class_name()` | src/pycode_kg/pycodekg.py |
-| 14 | 0.000241 | function | `_snapshots()` | src/pycode_kg/mcp_server.py |
-| 15 | 0.000239 | method | `MainWindow._h2()` | src/pycode_kg/viz3d.py |
-| 16 | 0.000236 | method | `PyCodeKGVisitor._extract_reads()` | src/pycode_kg/visitor.py |
-| 17 | 0.000231 | function | `_remove_highlight_actors()` | src/pycode_kg/viz3d.py |
-| 18 | 0.000228 | method | `KGVisualizer._load_scores()` | src/pycode_kg/viz3d.py |
-| 19 | 0.000227 | method | `CodeGraph.nodes()` | src/pycode_kg/graph.py |
-| 20 | 0.000227 | method | `CodeGraph.edges()` | src/pycode_kg/graph.py |
+| 1 | 0.000507 | method | `CodeGraph.extract()` | src/pycode_kg/graph.py |
+| 2 | 0.000453 | function | `expr_to_name()` | src/pycode_kg/pycodekg.py |
+| 3 | 0.000362 | function | `_load_dir_list()` | src/pycode_kg/config.py |
+| 4 | 0.000316 | method | `PyCodeKGVisitor._get_node_id()` | src/pycode_kg/visitor.py |
+| 5 | 0.000316 | method | `PyCodeKGVisitor._add_edge()` | src/pycode_kg/visitor.py |
+| 6 | 0.000299 | function | `_own_scope_nodes()` | src/pycode_kg/pycodekg.py |
+| 7 | 0.000286 | function | `_run_pipeline()` | src/pycode_kg/cli/cmd_build_full.py |
+| 8 | 0.000279 | function | `_format_table()` | src/pycode_kg/cli/cmd_centrality.py |
+| 9 | 0.000257 | method | `PyCodeKGVisitor._add_var_edge()` | src/pycode_kg/visitor.py |
+| 10 | 0.000253 | function | `_load_store()` | src/pycode_kg/app.py |
+| 11 | 0.000248 | method | `PyCodeKG._seeding()` | src/pycode_kg/kg.py |
+| 12 | 0.000248 | method | `SnapshotManager._collect_module_node_counts()` | src/pycode_kg/snapshots.py |
+| 13 | 0.000245 | function | `load_snapshots_timeline()` | src/pycode_kg/viz3d_timeline.py |
+| 14 | 0.000242 | function | `_annotation_class_name()` | src/pycode_kg/pycodekg.py |
+| 15 | 0.000233 | function | `_snapshots()` | src/pycode_kg/mcp_server.py |
+| 16 | 0.000232 | method | `PyCodeKG.store()` | src/pycode_kg/kg.py |
+| 17 | 0.000231 | method | `MainWindow._h2()` | src/pycode_kg/viz3d.py |
+| 18 | 0.000229 | method | `PyCodeKGVisitor._extract_reads()` | src/pycode_kg/visitor.py |
+| 19 | 0.000223 | function | `_remove_highlight_actors()` | src/pycode_kg/viz3d.py |
+| 20 | 0.000221 | method | `KGVisualizer._load_scores()` | src/pycode_kg/viz3d.py |
 
 ---
 
@@ -362,31 +364,31 @@ Top structurally-dominant nodes per architectural concern (0.60 × semantic + 0.
 | Rank | Score | Kind | Name | Module |
 | ---: | ---: | :--- | :--- | :--- |
 | 1 | 0.7742 | function | `_load_store()` | src/pycode_kg/app.py |
-| 2 | 0.7328 | function | `_get_store()` | src/pycode_kg/app.py |
-| 3 | 0.7306 | method | `ArchitectureAnalyzer.__init__()` | src/pycode_kg/architecture.py |
-| 4 | 0.7256 | function | `_load_kg()` | src/pycode_kg/app.py |
-| 5 | 0.7249 | function | `persist_metric_scores()` | src/pycode_kg/ranking/coderank.py |
+| 2 | 0.7401 | method | `PyCodeKG.store()` | src/pycode_kg/kg.py |
+| 3 | 0.7328 | function | `_get_store()` | src/pycode_kg/app.py |
+| 4 | 0.7306 | method | `ArchitectureAnalyzer.__init__()` | src/pycode_kg/architecture.py |
+| 5 | 0.7256 | function | `_load_kg()` | src/pycode_kg/app.py |
 
 ### Query Search Retrieval Semantic
 
 | Rank | Score | Kind | Name | Module |
 | ---: | ---: | :--- | :--- | :--- |
-| 1 | 0.75 | function | `query()` | src/pycode_kg/mcp_server.py |
-| 2 | 0.746 | function | `query()` | src/pycode_kg/cli/cmd_query.py |
-| 3 | 0.7351 | function | `query_ranked()` | src/pycode_kg/mcp_server.py |
-| 4 | 0.7245 | function | `rank_query_hybrid()` | src/pycode_kg/ranking/coderank.py |
-| 5 | 0.7183 | function | `pack()` | src/pycode_kg/mcp_server.py |
+| 1 | 0.75 | function | `query()` | src/pycode_kg/cli/cmd_query.py |
+| 2 | 0.7478 | function | `query_ranked()` | src/pycode_kg/mcp_server.py |
+| 3 | 0.7473 | function | `query()` | src/pycode_kg/mcp_server.py |
+| 4 | 0.746 | function | `search_lexical()` | src/pycode_kg/lexical.py |
+| 5 | 0.7373 | method | `ChannelIndex.search()` | src/pycode_kg/lexical.py |
 
 ### Graph Traversal Node Edge
 
 | Rank | Score | Kind | Name | Module |
 | ---: | ---: | :--- | :--- | :--- |
-| 1 | 0.7826 | method | `PyCodeKGVisitor._add_edge()` | src/pycode_kg/visitor.py |
-| 2 | 0.7586 | method | `CodeGraph.edges()` | src/pycode_kg/graph.py |
-| 3 | 0.7563 | function | `induce_query_subgraph()` | src/pycode_kg/ranking/coderank.py |
-| 4 | 0.7504 | function | `compute_seed_proximity()` | src/pycode_kg/ranking/coderank.py |
-| 5 | 0.7499 | method | `StructuralImportanceRanker._load_effective_edges()` | src/pycode_kg/analysis/centrality.py |
+| 1 | 0.7631 | method | `PyCodeKGVisitor._add_edge()` | src/pycode_kg/visitor.py |
+| 2 | 0.75 | method | `CodeStore.expand()` | src/pycode_kg/store.py |
+| 3 | 0.7346 | method | `CodeGraph.edges()` | src/pycode_kg/graph.py |
+| 4 | 0.7292 | function | `induce_query_subgraph()` | src/pycode_kg/ranking/coderank.py |
+| 5 | 0.7236 | function | `compute_seed_proximity()` | src/pycode_kg/ranking/coderank.py |
 
 ---
 
-*Report generated by PyCodeKG Thorough Analysis Tool — analysis completed in 2.6s*
+*Report generated by PyCodeKG Thorough Analysis Tool — analysis completed in 6.6s*
