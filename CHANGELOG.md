@@ -20,6 +20,10 @@ Note: older entries preserve the API names used at that release (for example com
 
 ### Changed
 
+- `query` and `pack` start from 15 seeds instead of 8, in Python, on the
+  command line, over MCP and in the app. On 46 new ContextBench tasks `pack`
+  found more of the needed files, along with more unneeded code. Pass `k=8`
+  for the old behavior. `query_ranked` still starts from 8.
 - `query` and `pack` follow a call to its definition in another file. A call
   into another file ends at a `sym:` stub, and expansion used to stop there,
   so the default `hop=1` never reached a file the seeds were not already in.

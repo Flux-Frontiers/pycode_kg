@@ -219,7 +219,7 @@ When no `include` is configured, all directories are indexed (excluding `.git`, 
 
 | Option | Default | Description |
 |---|---|---|
-| `--k` | `8` | Top-K semantic hits |
+| `--k` | `15` | Top-K semantic hits |
 | `--hop` | `1` | Graph expansion hops |
 | `--rels` | `CONTAINS,CALLS,IMPORTS,INHERITS` | Edge types to expand |
 | `--context` | `5` | Extra context lines around each span |

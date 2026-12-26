@@ -36,7 +36,7 @@ from pycode_kg.module.types import (
     SnippetPack,
 )
 from pycode_kg.pycodekg import DEFAULT_MODEL
-from pycode_kg.store import CodeStore, GraphStore
+from pycode_kg.store import DEFAULT_K, CodeStore, GraphStore
 
 # ---------------------------------------------------------------------------
 # Re-export result types for backwards compatibility
@@ -90,10 +90,10 @@ class PyCodeKG(KGModule):
         stats = kg.build(wipe=True)
         print(stats)
 
-        result = kg.query("database connection setup", k=8, hop=1)
+        result = kg.query("database connection setup")
         result.print_summary()
 
-        pack = kg.pack("configuration loading", k=8, hop=1)
+        pack = kg.pack("configuration loading")
         pack.save("context.md")
 
     :param repo_root: Repository root directory.
@@ -221,10 +221,13 @@ class PyCodeKG(KGModule):
         finally:
             _SEEDING.reset(token)
 
-    def query(self, q: str, *, channels: str = "dense", **kwargs: Any) -> QueryResult:
+    def query(
+        self, q: str, *, k: int = DEFAULT_K, channels: str = "dense", **kwargs: Any
+    ) -> QueryResult:
         """Search the graph: seed, then expand along its edges.
 
         :param q: Natural-language query, or code: an identifier, an error message.
+        :param k: Number of seeds.
         :param channels: ``"dense"`` (default) seeds from vectors; ``"lexical"``
             from keywords in the source code, without loading the model;
             ``"hybrid"`` from both, fused by rank. A graph built without a
@@ -233,18 +236,21 @@ class PyCodeKG(KGModule):
         :return: :class:`~kg_utils.types.QueryResult`.
         """
         with self._seeding(q, channels):
-            return super().query(q, **kwargs)
+            return super().query(q, k=k, **kwargs)
 
-    def pack(self, q: str, *, channels: str = "dense", **kwargs: Any) -> SnippetPack:
+    def pack(
+        self, q: str, *, k: int = DEFAULT_K, channels: str = "dense", **kwargs: Any
+    ) -> SnippetPack:
         """Search the graph and return source snippets.
 
         :param q: Natural-language query, or code: an identifier, an error message.
+        :param k: Number of seeds.
         :param channels: Where seeds come from; see :meth:`query`.
         :param kwargs: Passed to :meth:`kg_utils.pipeline.KGModule.pack`.
         :return: :class:`~kg_utils.types.SnippetPack`.
         """
         with self._seeding(q, channels):
-            return super().pack(q, **kwargs)
+            return super().pack(q, k=k, **kwargs)
 
     # ------------------------------------------------------------------
     # Python-specific overrides

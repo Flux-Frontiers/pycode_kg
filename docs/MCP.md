@@ -131,7 +131,7 @@ Hybrid semantic + structural query. Returns ranked nodes and edges as JSON.
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `q` | `str` | — | Natural-language query |
-| `k` | `int` | `8` | Semantic seed count (top-K from vector search) |
+| `k` | `int` | `15` | Semantic seed count (top-K from vector search) |
 | `hop` | `int` | `1` | Graph expansion hops from each seed |
 | `rels` | `str` | `"CONTAINS,CALLS,IMPORTS,INHERITS"` | Comma-separated edge types to follow |
 | `include_symbols` | `bool` | `false` | Include low-level `sym:` nodes |
@@ -155,7 +155,7 @@ Hybrid query + source-grounded snippet extraction. Returns a Markdown context pa
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `q` | `str` | — | Natural-language query |
-| `k` | `int` | `8` | Semantic seed count |
+| `k` | `int` | `15` | Semantic seed count |
 | `hop` | `int` | `1` | Graph expansion hops |
 | `rels` | `str` | `"CONTAINS,CALLS,IMPORTS,INHERITS"` | Edge types to follow |
 | `include_symbols` | `bool` | `false` | Include symbol nodes |
@@ -501,9 +501,9 @@ Compare two codebase metric snapshots side-by-side.
 | Goal | Recommended settings |
 |---|---|
 | Narrow, precise lookup | `k=4, hop=0` — seeds only, no expansion |
-| Standard exploration | `k=8, hop=1` — default; good for most queries |
-| Broad context sweep | `k=12, hop=2` — pulls in more of the call graph |
-| Deep dependency trace | `k=8, hop=2, rels="CALLS,IMPORTS"` — follow execution paths |
+| Standard exploration | `k=15, hop=1` — default; good for most queries |
+| Broad context sweep | `k=25, hop=2` — pulls in more of the call graph |
+| Deep dependency trace | `k=15, hop=2, rels="CALLS,IMPORTS"` — follow execution paths |
 
 Higher `hop` values expand the result set geometrically. Use `max_nodes` in `pack` to keep output manageable.
 
@@ -522,7 +522,7 @@ Higher `hop` values expand the result set geometrically. Use `max_nodes` in `pac
 1. stats()
    → understand codebase size and shape
 
-2. query("authentication flow", k=8, hop=1)
+2. query("authentication flow", k=15, hop=1)
    → identify relevant classes and functions, note their IDs
 
 3. explain("cls:src/auth/jwt.py:JWTValidator")

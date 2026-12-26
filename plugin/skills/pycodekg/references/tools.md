@@ -30,7 +30,7 @@ overall; ``semantic`` ranks by vector score only; ``legacy`` orders by hop
 distance first, for stable comparisons with older results.
 
 :param q: Natural-language query, e.g. "database connection setup".
-:param k: Semantic seed nodes (1-100, default 8).
+:param k: Semantic seed nodes (1-100, default 15).
 :param hop: Graph expansion hops from each seed (0-5, default 1).
 :param rels: Edge types to follow; omit for CONTAINS, CALLS, IMPORTS, INHERITS.
 :param include_symbols: Include ``sym:`` import-stub nodes (default False).
@@ -54,7 +54,7 @@ distance first, for stable comparisons with older results.
 Parameters:
 
 - `q` (string, required)
-- `k` (integer, default `8`)
+- `k` (integer, default `15`)
 - `hop` (integer, default `1`)
 - `rels` (array or null, default `null`)
 - `include_symbols` (boolean, default `false`)
@@ -77,7 +77,7 @@ read, with a Warnings section when a snippet is capped or omitted for
 missing line metadata. Same search and ``rerank_mode`` as ``query``.
 
 :param q: Natural-language query, e.g. "configuration loading".
-:param k: Semantic seed nodes (1-100, default 8).
+:param k: Semantic seed nodes (1-100, default 15).
 :param hop: Graph expansion hops (0-5, default 1).
 :param rels: Edge types to follow; omit for CONTAINS, CALLS, IMPORTS, INHERITS.
 :param include_symbols: Include ``sym:`` import-stub nodes (default False).
@@ -102,7 +102,7 @@ missing line metadata. Same search and ``rerank_mode`` as ``query``.
 Parameters:
 
 - `q` (string, required)
-- `k` (integer, default `8`)
+- `k` (integer, default `15`)
 - `hop` (integer, default `1`)
 - `rels` (array or null, default `null`)
 - `include_symbols` (boolean, default `false`)
