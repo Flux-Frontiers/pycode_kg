@@ -25,7 +25,7 @@ from kg_utils.analysis.scores import ScoreSet, available_metrics, load_scores
 
 from pycode_kg import theme
 from pycode_kg.graph_html import build_graph_html, select_nodes
-from pycode_kg.store import DEFAULT_RELS, GraphStore
+from pycode_kg.store import DEFAULT_K, DEFAULT_RELS, GraphStore
 
 # ---------------------------------------------------------------------------
 # Constants — colours and shapes per node kind
@@ -451,7 +451,7 @@ def _render_sidebar() -> dict:
         ],
         index=0,
     )
-    k = st.sidebar.slider("Top-K seeds (k)", min_value=1, max_value=30, value=8)
+    k = st.sidebar.slider("Top-K seeds (k)", min_value=1, max_value=30, value=DEFAULT_K)
     hop = st.sidebar.slider("Graph hops", min_value=0, max_value=4, value=1)
 
     all_rels = list(DEFAULT_RELS)

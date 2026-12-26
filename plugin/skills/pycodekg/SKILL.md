@@ -230,9 +230,9 @@ Structure-aware ranking that blends PageRank with semantic search.
 | Goal | Settings |
 |---|---|
 | Narrow, precise lookup | `k=4, hop=0` |
-| Standard exploration | `k=8, hop=1` (default) |
-| Broad context sweep | `k=12, hop=2` |
-| Deep dependency trace | `k=8, hop=2, rels="CALLS,IMPORTS"` |
+| Standard exploration | `k=15, hop=1` (default) |
+| Broad context sweep | `k=25, hop=2` |
+| Deep dependency trace | `k=15, hop=2, rels="CALLS,IMPORTS"` |
 
 ### Choosing `rels`
 
@@ -248,7 +248,7 @@ Structure-aware ranking that blends PageRank with semantic search.
 
 ```
 1. stats()                                         → orientation
-2. query("auth flow", k=8, hop=1)               → find nodes
+2. query("auth flow", k=15, hop=1)               → find nodes
 3. explain("cls:src/auth/jwt.py:JWTValidator")           → understand before reading
 4. pack("JWT validation", k=6, hop=1)           → read source
 5. neighbors("fn:src/auth/jwt.py:JWTValidator.validate")
@@ -284,7 +284,7 @@ Add this to `.gitignore` when installing PyCodeKG in a new repo. Commit snapshot
 
 ## Key Defaults
 
-- `k=8, hop=1, rels="CONTAINS,CALLS,IMPORTS,INHERITS"`
+- `k=15, hop=1, rels="CONTAINS,CALLS,IMPORTS,INHERITS"`
 - Node ID format: `<kind>:<module_path>:<qualname>` (e.g. `fn:src/auth/jwt.py:JWTValidator.validate`)
 - Node ID prefixes: `mod:` module, `cls:` class, `fn:` function/method, `sym:` external symbol
 - Transport: `stdio` (Claude Code/Desktop), `streamable-http` (HTTP clients)

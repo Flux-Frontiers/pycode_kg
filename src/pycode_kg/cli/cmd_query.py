@@ -21,7 +21,7 @@ from pycode_kg.cli.main import cli
 from pycode_kg.cli.options import model_option, sqlite_option, vectors_option
 from pycode_kg.kg import PyCodeKG
 from pycode_kg.lexical import CHANNELS
-from pycode_kg.store import DEFAULT_RELS
+from pycode_kg.store import DEFAULT_K, DEFAULT_RELS
 
 _DEFAULT_RELS_STR = ",".join(DEFAULT_RELS)
 
@@ -40,7 +40,7 @@ _channels_option = click.option(
 @vectors_option
 @model_option
 @_channels_option
-@click.option("--k", type=int, default=8, show_default=True, help="Top-k semantic hits.")
+@click.option("--k", type=int, default=DEFAULT_K, show_default=True, help="Top-k semantic hits.")
 @click.option("--hop", type=int, default=1, show_default=True, help="Graph expansion hops.")
 @click.option(
     "--rels",
@@ -71,7 +71,7 @@ def query(
     :param vectors: Path to the sqlite-vec vector store.
     :param model: Sentence-transformer embedding model name.
     :param channels: Where seeds come from: ``dense``, ``lexical`` or ``hybrid``.
-    :param k: Number of semantic seed nodes (default 8).
+    :param k: Number of semantic seed nodes (default 15).
     :param hop: Graph expansion hops from each seed (default 1).
     :param rels: Comma-separated edge types to follow during expansion.
     :param include_symbols: When set, include low-level symbol nodes in results.
@@ -113,7 +113,7 @@ def query(
 @vectors_option
 @model_option
 @_channels_option
-@click.option("--k", type=int, default=8, show_default=True, help="Top-k semantic hits.")
+@click.option("--k", type=int, default=DEFAULT_K, show_default=True, help="Top-k semantic hits.")
 @click.option("--hop", type=int, default=1, show_default=True, help="Graph expansion hops.")
 @click.option(
     "--rels",
@@ -176,7 +176,7 @@ def pack(
     :param vectors: Path to the sqlite-vec vector store.
     :param model: Sentence-transformer embedding model name.
     :param channels: Where seeds come from: ``dense``, ``lexical`` or ``hybrid``.
-    :param k: Number of semantic seed nodes (default 8).
+    :param k: Number of semantic seed nodes (default 15).
     :param hop: Graph expansion hops from each seed (default 1).
     :param rels: Comma-separated edge types to follow during expansion.
     :param include_symbols: When set, include low-level symbol nodes.

@@ -134,8 +134,8 @@ kg = PyCodeKG(repo_root, db_path, vectors_path, model=model, embedder=None)
 kg.build(wipe=True)           # full pipeline
 kg.build_graph(wipe=True)     # AST → SQLite only
 kg.build_index(wipe=True)     # SQLite → sqlite-vec only
-kg.query(q, k=8, hop=1)       # → QueryResult
-kg.pack(q, k=8, hop=1)        # → SnippetPack (with source snippets)
+kg.query(q, k=15, hop=1)       # → QueryResult
+kg.pack(q, k=15, hop=1)        # → SnippetPack (with source snippets)
 kg.callers(node_id)           # → List[dict]  (two-phase fan-in)
 kg.stats()                    # → BuildStats
 kg.node(node_id)              # fetch node dict

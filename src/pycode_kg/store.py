@@ -16,6 +16,10 @@ from kg_utils.store import (  # noqa: F401
     ProvMeta,
 )
 
+# Seeds per search. kg_utils defaults to 8; on the ContextBench retrieval tasks
+# 15 found more of the needed files (kgrag_priv docs/benchmarks/CONTEXTBENCH.md).
+DEFAULT_K = 15
+
 
 class CodeStore(GraphStore):
     """A graph store whose expansion follows a call to the definition it names.

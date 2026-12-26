@@ -59,7 +59,7 @@ from pycode_kg import PyCodeKG, __version__
 from pycode_kg.pycodekg import DEFAULT_MODEL
 from pycode_kg.pycodekg_thorough_analysis import PyCodeKGAnalyzer
 from pycode_kg.snapshots import SnapshotManager
-from pycode_kg.store import DEFAULT_RELS
+from pycode_kg.store import DEFAULT_K, DEFAULT_RELS
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -186,7 +186,7 @@ PREAMBLE = (
 
 def query(
     q: str,
-    k: int = 8,
+    k: int = DEFAULT_K,
     hop: int = 1,
     rels: list[str] | None = None,
     include_symbols: bool = False,
@@ -220,7 +220,7 @@ def query(
     distance first, for stable comparisons with older results.
 
     :param q: Natural-language query, e.g. "database connection setup".
-    :param k: Semantic seed nodes (1-100, default 8).
+    :param k: Semantic seed nodes (1-100, default 15).
     :param hop: Graph expansion hops from each seed (0-5, default 1).
     :param rels: Edge types to follow; omit for CONTAINS, CALLS, IMPORTS, INHERITS.
     :param include_symbols: Include ``sym:`` import-stub nodes (default False).
@@ -273,7 +273,7 @@ def query(
 
 def pack(
     q: str,
-    k: int = 8,
+    k: int = DEFAULT_K,
     hop: int = 1,
     rels: list[str] | None = None,
     include_symbols: bool = False,
@@ -299,7 +299,7 @@ def pack(
     missing line metadata. Same search and ``rerank_mode`` as ``query``.
 
     :param q: Natural-language query, e.g. "configuration loading".
-    :param k: Semantic seed nodes (1-100, default 8).
+    :param k: Semantic seed nodes (1-100, default 15).
     :param hop: Graph expansion hops (0-5, default 1).
     :param rels: Edge types to follow; omit for CONTAINS, CALLS, IMPORTS, INHERITS.
     :param include_symbols: Include ``sym:`` import-stub nodes (default False).

@@ -222,7 +222,7 @@ The MCP server, the CLI, and the Streamlit app are thin wrappers over the same s
 from pycode_kg import PyCodeKG
 
 kg = PyCodeKG(".")
-result = kg.query("database connection setup", k=8, hop=1)
+result = kg.query("database connection setup", k=15, hop=1)
 ```
 
 To serve several KGs from one loaded model, pass `embedder=`:

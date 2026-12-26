@@ -201,13 +201,13 @@ pack("slugify normalize string identifier", max_per_module=1)
 ### Exercise 3.3 — Find a specific implementation
 
 ```python
-pack("write reference markdown metadata sidecar", k=12)
+pack("write reference markdown metadata sidecar", k=25)
 ```
 
 **What to notice:**
-- `k=12` increases the number of semantic seed nodes before graph expansion —
+- `k=25` increases the number of semantic seed nodes before graph expansion —
   useful when the first few results are adjacent to your target but not quite it
-- Compare with `k=8` (the default) to see how many new nodes appear
+- Compare with `k=15` (the default) to see how many new nodes appear
 
 ---
 
