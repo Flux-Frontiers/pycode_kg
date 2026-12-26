@@ -9,6 +9,8 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-26
+
 ### Added
 
 - Keyword search over source code. `query` and `pack` take `channels` in
@@ -33,6 +35,8 @@ Note: older entries preserve the API names used at that release (for example com
   into another file ends at a `sym:` stub, and expansion used to stop there,
   so the default `hop=1` never reached a file the seeds were not already in.
   Callers in other files are still left to `callers()`.
+- `docs/MCP.md` documents `rerank_mode`, and the docs count twenty MCP tools;
+  they still said nineteen after `neighbors` was added.
 - The README quick-start and `docs/INSTALLATION.md` install `pycodekg` as a
   global tool with `uv tool install pycode-kg`, the copy the Claude Code plugin
   runs. `pip install pycode-kg` stays as the path for library use.
