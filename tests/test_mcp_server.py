@@ -102,14 +102,14 @@ def test_canonical_tools_come_first_then_pycodekgs_own(tmp_path):
 
 
 def test_query_and_pack_keep_pycodekgs_richer_search(tmp_path):
-    """Swapping in the plain canonical pair would have regressed ranking."""
+    """The plain canonical pair has no per-module cap, reranking or provenance."""
     tools = {
         t["name"]: t["input_schema"]["properties"]
         for t in manifest(build_server(tmp_path))["tools"]
     }
     for name in ("query", "pack"):
         props = tools[name]
-        assert props["rerank_mode"]["default"] == "hybrid", name
+        assert props["rerank_mode"]["default"] == "legacy", name
         assert props["max_per_module"]["default"] == 3, name
         assert "include_symbols" in props and "include_edge_provenance" in props, name
     assert "paths" in tools["query"]
@@ -249,6 +249,6 @@ def test_query_and_pack_with_the_real_model(tmp_path):
 
     found, filtered, packed = anyio.run(session)
     assert not found.isError and found.structuredContent["returned_nodes"] >= 1
-    assert found.structuredContent["nodes"][0]["relevance"]["mode"] == "hybrid"
+    assert found.structuredContent["nodes"][0]["relevance"]["mode"] == "legacy"
     assert filtered.structuredContent["returned_nodes"] == 0
     assert not packed.isError and "def helper" in packed.content[0].text

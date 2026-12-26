@@ -20,6 +20,11 @@ Note: older entries preserve the API names used at that release (for example com
 
 ### Changed
 
+- The MCP tools `query` and `pack` list the seeds first, best match first, then
+  what expansion added, as Python and the command line already did. The default
+  `rerank_mode` is now `legacy` instead of `hybrid`. On 106 new ContextBench
+  tasks the first needed file ranked higher and `pack` answers were 16%
+  smaller. Pass `rerank_mode="hybrid"` for the old order.
 - `query` and `pack` start from 15 seeds instead of 8, in Python, on the
   command line, over MCP and in the app. On 46 new ContextBench tasks `pack`
   found more of the needed files, along with more unneeded code. Pass `k=8`

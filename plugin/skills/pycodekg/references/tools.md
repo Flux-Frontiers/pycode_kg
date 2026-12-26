@@ -24,10 +24,11 @@ concept lookup ("find the retry logic"); ``1`` (default) adds call chains
 and module relationships; ``2`` traces dependencies broadly and may return
 many loosely related nodes.
 
-**rerank_mode:** ``hybrid`` (default) blends vector similarity (70%) with
-lexical overlap on name, qualname, module and docstring (30%), the best
-overall; ``semantic`` ranks by vector score only; ``legacy`` orders by hop
-distance first, for stable comparisons with older results.
+**rerank_mode:** ``legacy`` (default) puts the seeds first, best match
+first, then what expansion added; ``semantic`` ranks by vector score, so a
+node ranks with the seed that led to it; ``hybrid`` blends that score (70%)
+with lexical overlap on name, qualname, module and docstring (30%), which
+ranked the right file lower in benchmarks on issue text.
 
 :param q: Natural-language query, e.g. "database connection setup".
 :param k: Semantic seed nodes (1-100, default 15).
@@ -41,7 +42,7 @@ distance first, for stable comparisons with older results.
     so one popular module cannot dominate a hop-1 expansion.
 :param paths: Comma-separated module path prefixes to keep, e.g.
     ``"src/pycode_kg"`` to leave out tests and scripts.
-:param rerank_mode: ``hybrid`` (default), ``semantic`` or ``legacy``.
+:param rerank_mode: ``legacy`` (default), ``semantic`` or ``hybrid``.
 :param rerank_semantic_weight: Semantic weight for ``hybrid`` (default 0.7).
 :param rerank_lexical_weight: Lexical weight for ``hybrid`` (default 0.3).
 :param include_edge_provenance: Annotate inferred edges with confidence
@@ -62,7 +63,7 @@ Parameters:
 - `min_score` (number, default `0.0`)
 - `max_per_module` (integer, default `3`)
 - `paths` (string, default `""`)
-- `rerank_mode` (string, default `"hybrid"`)
+- `rerank_mode` (string, default `"legacy"`)
 - `rerank_semantic_weight` (number, default `0.7`)
 - `rerank_lexical_weight` (number, default `0.3`)
 - `include_edge_provenance` (boolean, default `false`)
@@ -86,7 +87,7 @@ missing line metadata. Same search and ``rerank_mode`` as ``query``.
 :param max_nodes: Most snippets (default 15).
 :param min_score: Minimum semantic score for a seed, 0.0-1.0.
 :param max_per_module: Most nodes from one module (default 3; 0 disables).
-:param rerank_mode: ``hybrid`` (default), ``semantic`` or ``legacy``.
+:param rerank_mode: ``legacy`` (default), ``semantic`` or ``hybrid``.
 :param rerank_semantic_weight: Semantic weight for ``hybrid`` (default 0.7).
 :param rerank_lexical_weight: Lexical weight for ``hybrid`` (default 0.3).
 :param missing_lineno_policy: ``cap_or_skip`` (default) falls back to a
@@ -111,7 +112,7 @@ Parameters:
 - `max_nodes` (integer, default `15`)
 - `min_score` (number, default `0.0`)
 - `max_per_module` (integer, default `3`)
-- `rerank_mode` (string, default `"hybrid"`)
+- `rerank_mode` (string, default `"legacy"`)
 - `rerank_semantic_weight` (number, default `0.7`)
 - `rerank_lexical_weight` (number, default `0.3`)
 - `missing_lineno_policy` (string, default `"cap_or_skip"`)
