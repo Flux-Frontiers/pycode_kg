@@ -19,18 +19,10 @@ Always use the PyCodeKG MCP tools before reading files. You have direct, source-
 
 ---
 
-## Claude Copilot
-
-This project uses [Claude Copilot](https://github.com/Everyone-Needs-A-Copilot/claude-copilot).
-
-**Full documentation:** `~/.claude/copilot/README.md`
-
----
-
 ## Project-Specific Rules
 
 ### No Time Estimates
-All plans, roadmaps, and task breakdowns MUST omit time estimates. Use phases, priorities, complexity ratings, and dependencies instead of dates or durations. See `~/.claude/copilot/CLAUDE.md` for full policy.
+All plans, roadmaps, and task breakdowns MUST omit time estimates. Use phases, priorities, complexity ratings, and dependencies instead of dates or durations.
 
 - Prefer `:param:` style docstrings
 
