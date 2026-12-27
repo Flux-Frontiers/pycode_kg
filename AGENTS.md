@@ -33,16 +33,12 @@ Always use the PyCodeKG MCP tools before reading files. You have direct, source-
 You have direct access to PyCodeKG's full power through **two interfaces**:
 
 ### MCP Tools (Query the Live Index)
-Always use these first — they're faster and source-grounded:
+Always use these first: they are faster and source-grounded. Start with `stats`,
+`query` and `pack`, then `get_node`, `neighbors`, `callers` and `explain`.
 
-| Tool | Purpose | Example |
-|------|---------|---------|
-| `stats` | View node/edge counts by kind/relation | Understand graph structure |
-| `query(q, k, hop, rels, include_symbols, max_nodes, min_score, max_per_module)` | Hybrid semantic + structural query with precision/diversity controls | "database connection setup" |
-| `pack(q, k, hop, ...)` | Extract source-grounded code snippets | Get relevant code for LLM analysis |
-| `get_node(node_id)` | Fetch a single node by stable ID | Precise node lookup |
-| `callers(node_id, rel)` | Find all callers of a function, including import-aware disambiguation of same-name symbols | Understand call graph |
-| `centrality(top, kinds, group_by)` | SIR PageRank — rank nodes or modules by structural importance | Identify hotspots before refactoring |
+Every tool, with its parameters, is in the generated
+[tool reference](plugin/skills/pycodekg/references/tools.md).
+`pycodekg mcp --manifest` prints the live list as JSON.
 
 ### CLI Commands (Build & Explore Locally)
 Build or interact with the knowledge graph from the command line.
@@ -70,10 +66,6 @@ Every capability is a subcommand of the single `pycodekg` entry point:
 pycodekg init --repo .
 
 # Build the knowledge graph (one-time setup)
-pycodekg build-sqlite --repo /path/to/repo
-pycodekg build-index
-
-# Or with individual script aliases (useful in Poetry projects / Makefiles)
 pycodekg build-sqlite --repo /path/to/repo
 pycodekg build-index
 
@@ -105,75 +97,14 @@ For detailed options: `pycodekg <command> --help`
 
 ---
 
-## Codex Copilot
-
-This project uses [Codex Copilot](https://github.com/Everyone-Needs-A-Copilot/Codex-copilot).
-
-**Full documentation:** `~/.Codex/copilot/README.md`
-
-### Commands
-
-| Command | Purpose |
-|---------|---------|
-| `/protocol` | Start fresh work with Agent-First Protocol |
-| `/continue` | Resume previous work via Memory Copilot |
-| `/setup-project` | Initialize Codex Copilot in a new project |
-| `/knowledge-copilot` | Build or link shared knowledge repository |
-
-### Capabilities
-
-| Capability | Tools | Purpose |
-|------------|-------|---------|
-| **Memory** | `initiative_*`, `memory_*` | Persist decisions, lessons, progress across sessions |
-| **Agents** | 11 specialists via `/protocol` | Expert guidance routed by task type |
-| **Knowledge** | `knowledge_search`, `knowledge_get` | Search company/product documentation |
-| **Skills** | `skill_search`, `skill_get` | Load expertise on demand |
-| **PyCodeKG** | `stats`, `query`, `pack`, `get_node` | Source-grounded codebase exploration via MCP |
-
-### Agents
-
-| Agent | Domain |
-|-------|--------|
-| `ta` | Tech Architect - system design, task breakdown |
-| `me` | Engineer - code implementation |
-| `qa` | QA - testing, edge cases |
-| `sec` | Security - vulnerabilities, OWASP |
-| `doc` | Documentation - technical writing |
-| `do` | DevOps - CI/CD, infrastructure |
-| `sd` | Service Designer - customer journeys |
-| `uxd` | UX Designer - interaction design |
-| `uids` | UI Designer - visual design |
-| `uid` | UI Developer - component implementation |
-| `cw` | Copywriter - microcopy, voice |
-| `kc` | Knowledge Copilot - shared knowledge setup |
-
-### Configuration
-
-| Component | Status |
-|-----------|--------|
-| Memory | Workspace: `pycode_kg` |
-| Knowledge | Not configured |
-| Skills | Local: `.Codex/skills/` |
-
----
-
-## Session Management
-
-**Start:** `/protocol` - Activates Agent-First Protocol
-
-**Resume:** `/continue` - Loads from Memory Copilot
-
-**End:** Call `initiative_update` with completed tasks, decisions, lessons, and resume instructions
-
----
-
 ## Project-Specific Rules
 
 ### No Time Estimates
-All plans, roadmaps, and task breakdowns MUST omit time estimates. Use phases, priorities, complexity ratings, and dependencies instead of dates or durations. See `~/.Codex/copilot/AGENTS.md` for full policy.
+All plans, roadmaps, and task breakdowns MUST omit time estimates. Use phases, priorities, complexity ratings, and dependencies instead of dates or durations.
 
 - Prefer `:param:` style docstrings
 
-### MCP Instruction Sync (Required)
-- Any change to MCP tool signatures, parameters, defaults, or behavior in `src/pycode_kg/mcp_server.py` must include a matching update to the `mcp = FastMCP(..., instructions=(...))` tool descriptions in the same commit.
-- Keep the module docstring "Tools" list and the `FastMCP` instructions block aligned with the runtime tool API.
+### MCP Tool Docs (Required)
+- The server is built on `kg_utils.mcp`. Its instructions are generated: the hand-written `PREAMBLE` in `src/pycode_kg/mcp_server.py` followed by one line per tool, taken from each tool's docstring. Nothing lists the tools by hand, so a tool's docstring *is* its documentation: any change to a tool's signature, parameters, defaults or behavior updates its docstring in the same commit.
+- `stats`, `query`, `pack`, `get_node` and `neighbors` are the fleet's canonical tools, the same names on every KG server. `query` and `pack` are PyCodeKG's richer versions, registered with `server.canonical(...)`, which refuses any change that drops or retypes a canonical parameter. New tools go in `EXTRA_TOOLS`.
+- `pycodekg mcp --manifest` prints the live tool list as JSON; generate tool references from it rather than writing them by hand.
