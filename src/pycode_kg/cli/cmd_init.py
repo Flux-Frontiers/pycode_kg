@@ -286,8 +286,10 @@ def init(
                 issues=analysis.get("issues", []),
                 tree_hash=tree_hash,
             )
-            snap_mgr.save_snapshot(snapshot_obj)
-            click.echo(f"  [4/4]  OK: snapshot saved (key={snapshot_obj.key[:12]})")
+            if snap_mgr.save_snapshot(snapshot_obj) is None:
+                click.echo("  [4/4]  OK: unchanged since the last snapshot; nothing saved")
+            else:
+                click.echo(f"  [4/4]  OK: snapshot saved (key={snapshot_obj.key[:12]})")
         except Exception as exc:  # noqa: BLE001
             click.echo(f"  [4/4]  Snapshot skipped: {exc}", err=True)
 

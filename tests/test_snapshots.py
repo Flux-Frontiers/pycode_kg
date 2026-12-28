@@ -226,12 +226,12 @@ def test_snapshot_manager_creation(snapshot_dir: Path) -> None:
 
 
 def test_snapshot_manager_creates_directory(tmp_path: Path) -> None:
-    """Test SnapshotManager creates directory if missing."""
+    """Saving a snapshot creates the directory if it is missing."""
     snapshots_path = tmp_path / "new_snapshots"
     assert not snapshots_path.exists()
 
-    SnapshotManager(snapshots_path)
-    assert snapshots_path.exists()
+    mgr = SnapshotManager(snapshots_path)
+    mgr.save_snapshot(_minimal_snap(mgr, nodes=1, tree_hash="h1", key="k1"))
     assert snapshots_path.is_dir()
 
 
@@ -1351,8 +1351,11 @@ def _minimal_snap(
     )
 
 
-def test_save_dedup_refresh_same_version_same_metrics(snapshot_dir: Path) -> None:
-    """Saving identical version+metrics under a new key refreshes the manifest entry."""
+def test_save_dedup_same_version_same_metrics(snapshot_dir: Path) -> None:
+    """Saving identical version+metrics under a new key adds no entry.
+
+    Which of the two keys stays is kgmodule-utils' rule and is tested there.
+    """
     mgr = SnapshotManager(snapshot_dir)
     s1 = _minimal_snap(mgr, nodes=100, tree_hash="h1", key="k1")
     mgr.save_snapshot(s1)
@@ -1360,7 +1363,6 @@ def test_save_dedup_refresh_same_version_same_metrics(snapshot_dir: Path) -> Non
     mgr.save_snapshot(s2)
     manifest = mgr.load_manifest()
     assert len(manifest.snapshots) == 1, "dedup must keep only one entry"
-    assert manifest.snapshots[0]["key"] == "k2"
 
 
 def test_save_snapshot_preserves_key_subject_and_tool(snapshot_dir: Path) -> None:

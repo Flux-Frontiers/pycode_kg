@@ -143,6 +143,7 @@ def test_store_node_fetch(tmp_path):
 def test_store_node_missing_returns_none(tmp_path):
     db = tmp_path / "empty.sqlite"
     store = GraphStore(db)
+    store.write([], [])
     assert store.node("fn:nonexistent.py:ghost") is None
     store.close()
 
