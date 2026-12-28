@@ -9,6 +9,12 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Changed
+
+- `pycodekg snapshot save` says when nothing changed and nothing was saved, instead
+  of printing a path. The skip comes with kgmodule-utils 0.41.
+- The lock carries kgmodule-utils 0.41.0.
+
 ## [0.34.0] - 2026-12-26
 
 ### Added

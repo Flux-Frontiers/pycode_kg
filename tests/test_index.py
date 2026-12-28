@@ -521,6 +521,7 @@ def test_semanticindex_read_nodes_empty_store(tmp_path):
     from pycode_kg.store import GraphStore
 
     store = GraphStore(tmp_path / "test.sqlite")
+    store.write([], [])
     idx = SemanticIndex(tmp_path / "ldb", embedder=FakeEmbedder())
     nodes = idx._read_nodes(store)
     assert nodes == []
@@ -605,6 +606,7 @@ def test_semanticindex_build_empty_store_returns_zero(tmp_path):
     from pycode_kg.store import GraphStore
 
     store = GraphStore(tmp_path / "empty.sqlite")
+    store.write([], [])
     idx = _make_sqlite_index(tmp_path, FakeEmbedder())
     stats = idx.build(store)
     assert stats["indexed_rows"] == 0
