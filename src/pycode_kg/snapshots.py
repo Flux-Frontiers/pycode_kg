@@ -173,11 +173,12 @@ def delta_from_dict(d: dict[str, Any] | None) -> SnapshotDelta | None:
 class SnapshotManager(_BaseSnapshotManager):
     """pycode-kg snapshot manager.
 
-    Subclasses the shared ``kg_utils.snapshots.SnapshotManager``. Three of the
-    four additions are class attributes rather than methods, because the base
+    Subclasses the shared ``kg_utils.snapshots.SnapshotManager``. Four of the
+    five additions are class attributes rather than methods, because the base
     supplies the behaviour and this module only names the domain values:
 
     * ``package_name = "pycode-kg"`` for version detection.
+    * ``metrics_ignore`` leaving the snapshot count out of the change check.
     * ``dict_metric_deltas`` naming ``module_node_counts``, which the base
       turns into ``module_node_counts_delta`` in ``diff_snapshots``.
     * ``_domain_metrics()`` collecting per-module node counts at capture time.
@@ -199,6 +200,10 @@ class SnapshotManager(_BaseSnapshotManager):
 
     #: Version detection reads this; the base uses it as the snapshot's ``tool``.
     package_name = "pycode-kg"
+
+    #: ``GraphStore.stats()`` counts the snapshots on disk, so saving one changes
+    #: it; left in, no two saves would ever look unchanged.
+    metrics_ignore = frozenset({"snapshot_count"})
 
     #: ``diff_snapshots`` emits ``module_node_counts_delta`` from this, holding
     #: only the modules whose node count actually changed.

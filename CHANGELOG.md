@@ -15,6 +15,12 @@ Note: older entries preserve the API names used at that release (for example com
   of printing a path. The skip comes with kgmodule-utils 0.41.
 - The lock carries kgmodule-utils 0.41.0.
 
+### Fixed
+
+- `pycodekg snapshot save` recognizes an unchanged graph. The number of saved
+  snapshots was compared too, so every save looked like a change and added an
+  entry.
+
 ## [0.34.0] - 2026-12-26
 
 ### Added

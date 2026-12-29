@@ -17,6 +17,7 @@ import pytest
 from kg_utils.snapshots import Snapshot as _SharedSnapshot
 
 from pycode_kg.cli.options import sqlite_option
+from pycode_kg.module.extractor import NodeSpec
 from pycode_kg.snapshots import (
     Snapshot,
     SnapshotDelta,
@@ -28,6 +29,7 @@ from pycode_kg.snapshots import (
     metrics_from_dict,
     metrics_to_dict,
 )
+from pycode_kg.store import GraphStore
 
 
 def _metrics_dict(**kwargs: Any) -> dict[str, Any]:
@@ -1363,6 +1365,28 @@ def test_save_dedup_same_version_same_metrics(snapshot_dir: Path) -> None:
     mgr.save_snapshot(s2)
     manifest = mgr.load_manifest()
     assert len(manifest.snapshots) == 1, "dedup must keep only one entry"
+
+
+def test_the_snapshot_count_does_not_read_as_a_change(tmp_path: Path) -> None:
+    """``GraphStore.stats()`` counts saved snapshots; a second save adds no entry."""
+    store = GraphStore(tmp_path / "graph.sqlite")
+    store.write(
+        [
+            NodeSpec(
+                node_id="fn:m.py:f", kind="function", name="f", qualname="f", source_path="m.py"
+            )
+        ],
+        [],
+    )
+    mgr = SnapshotManager(tmp_path / "snapshots")
+    counts = []
+    for key in ("k1", "k2"):
+        stats = store.stats()
+        counts.append(stats["snapshot_count"])
+        mgr.save_snapshot(mgr.capture(version="1.0", key=key, graph_stats_dict=stats))
+    store.close()
+    assert counts == [0, 1], "the count is in the stats, so it has to be ignored"
+    assert len(mgr.load_manifest().snapshots) == 1
 
 
 def test_save_snapshot_preserves_key_subject_and_tool(snapshot_dir: Path) -> None:
