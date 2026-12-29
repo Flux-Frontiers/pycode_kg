@@ -1,26 +1,19 @@
-# Release Notes -- v0.34.0
+# Release Notes -- v0.34.1
 
-> Released: 2026-12-26
+> Released: 2026-12-29
 
-The `pycodekg` plugin now installs in Codex as well as Claude Code, from the
-same marketplace. The tools, search results and graph format are unchanged.
+`pycodekg snapshot save` now recognizes an unchanged graph. Tools, search
+results and the graph format are unchanged.
 
 ## What changed
 
-**Codex plugin.** The plugin brings the same twenty MCP tools and two skills
-to Codex, and runs the globally installed `pycodekg`:
+**Unchanged snapshots are skipped.** With kgmodule-utils 0.41 or later, saving
+a snapshot of an unchanged graph is meant to write nothing. PyCodeKG compared
+the number of saved snapshots along with the graph, so every save looked like
+a change and added an entry. That number is no longer compared.
 
-```
-uv tool install pycode-kg
-codex plugin marketplace add Flux-Frontiers/KGRAG
-codex plugin add pycodekg@flux-frontiers
-```
-
-Codex passes an MCP server only the environment variables its plugin names.
-This one names `PYCODEKG_REPO`, `KG_EMBED_DEVICE` and `KGRAG_MODEL_DIR`.
-
-**Newer SDK.** PyCodeKG requires `kgmodule-utils` 0.40.0 or later, which
-generates the Codex files.
+**A clear message.** When nothing changed, `pycodekg snapshot save` says that
+nothing was saved.
 
 ## Upgrading
 
@@ -28,9 +21,7 @@ generates the Codex files.
 uv tool upgrade pycode-kg
 ```
 
-Existing graphs need no rebuild. If a project's `.codex/config.toml` has an
-`[mcp_servers.pycodekg]` entry, remove it when you install the plugin: it
-takes precedence over the plugin's server.
+Existing graphs need no rebuild, and saved snapshots stay as they are.
 
 ---
 
