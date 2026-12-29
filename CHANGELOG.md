@@ -9,6 +9,8 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+## [0.34.1] - 2026-12-29
+
 ### Changed
 
 - `pycodekg snapshot save` says when nothing changed and nothing was saved, instead
