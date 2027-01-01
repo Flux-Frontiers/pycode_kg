@@ -295,7 +295,7 @@ Add this to `.gitignore` when installing PyCodeKG in a new repo. Commit snapshot
 |---|---|
 | `error: the following arguments are required: --sqlite` | Use `--sqlite`, not `--db`, for `pycodekg build-index` |
 | `ERROR: 'mcp' package not found` | `poetry add mcp` |
-| `WARNING: SQLite database not found` | Run both build commands first |
+| `No graph at ...` (also shown for a graph with no nodes) | Run `pycodekg build --repo .` first, or point `--sqlite`/`--db` at the built graph |
 | MCP server not appearing | Use absolute paths; restart Claude Code |
 | Empty query results | Run `pycodekg build-index --wipe` |
 

@@ -45,6 +45,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from kg_utils.stats import flat_stats
+from kg_utils.store import graph_is_built
 from kg_utils.vector_backend import VectorStoreNotFoundError
 from rich.columns import Columns
 from rich.console import Console
@@ -2780,15 +2781,16 @@ def main(
     db = Path(db_path) if db_path else root / ".pycodekg" / "graph.sqlite"
     vectors = Path(vectors_path) if vectors_path else root / ".pycodekg" / "vectors.sqlite"
     md_out = report_path or _default_report_name(root)
-    Path(md_out).parent.mkdir(parents=True, exist_ok=True)
     json_out = Path(json_path) if json_path else None
 
-    if not db.exists():
+    if not graph_is_built(db):
         console.print(
             f"[red]ERROR[/red]  Database not found at [dim]{db}[/dim]\n"
             "Run [bold]pycodekg build --repo .[/bold] first, then re-run analyze."
         )
         return
+
+    Path(md_out).parent.mkdir(parents=True, exist_ok=True)
 
     try:
         from pycode_kg import PyCodeKG  # noqa: PLC0415

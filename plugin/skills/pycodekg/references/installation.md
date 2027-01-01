@@ -288,7 +288,7 @@ sqlite3 .pycodekg/graph.sqlite "SELECT COUNT(*) FROM nodes; SELECT COUNT(*) FROM
 |---|---|---|
 | `error: the following arguments are required: --sqlite` | Wrong flag for index builder | Use `--sqlite`, not `--db` |
 | `ERROR: 'mcp' package not found` | Optional dep missing | `poetry add mcp` |
-| `WARNING: SQLite database not found` | Graph not built | Run `pycodekg-build-sqlite` first |
+| `No graph at ...` | Graph never built, or it has no nodes | Run `pycodekg build --repo .` first |
 | Empty results from `query` | Vector index stale or missing | `pycodekg-build-index --wipe` |
 | `RuntimeError: PyCodeKG not initialised` | Server not started via CLI | Always use `pycodekg-mcp` CLI |
 | Snippets show wrong line numbers | Source changed since build | `pycodekg-build-sqlite --wipe` |

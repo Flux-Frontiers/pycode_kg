@@ -123,7 +123,7 @@ def test_missing_database_points_at_the_fix(tmp_path: Path) -> None:
     )
 
     assert result.exit_code != 0
-    assert "build-sqlite" in result.output
+    assert "pycodekg build" in result.output
 
 
 def test_kind_filter_with_no_matches_is_an_error(graph_db: Path, tmp_path: Path) -> None:

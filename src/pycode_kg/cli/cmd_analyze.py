@@ -17,7 +17,7 @@ from pathlib import Path
 import click
 
 from pycode_kg.cli.main import cli
-from pycode_kg.cli.options import exclude_option, include_option
+from pycode_kg.cli.options import exclude_option, include_option, require_graph
 from pycode_kg.config import load_exclude_dirs, load_include_dirs
 from pycode_kg.pycodekg_thorough_analysis import main as run_analysis
 
@@ -81,8 +81,10 @@ def analyze(
     and other health signals. Outputs a Markdown report. Pass --json PATH to
     also write a JSON snapshot.
     """
-    # Merge pyproject.toml config with CLI flags
     repo_path = Path(repo_root).resolve()
+    require_graph(db or repo_path / ".pycodekg" / "graph.sqlite")
+
+    # Merge pyproject.toml config with CLI flags
     include = load_include_dirs(repo_path) | set(include_dir)
     exclude = load_exclude_dirs(repo_path) | set(exclude_dir)
 
