@@ -3824,15 +3824,15 @@ test = ["pytest (>=6,!=7.0.0,!=7.0.1)", "pytest-cov (>=3.0.0)", "pytest-qt"]
 
 [[package]]
 name = "quiltwright"
-version = "0.17.0"
+version = "0.17.1"
 description = "Holographic output for Looking Glass displays: off-axis multi-view quilts from PyVista, POV-Ray or Blender Cycles scenes"
 optional = true
 python-versions = "<3.14,>=3.12"
 groups = ["main"]
 markers = "extra == \"viz3d\" or extra == \"all\""
 files = [
-    {file = "quiltwright-0.17.0-py3-none-any.whl", hash = "sha256:bf293333396c28d5c111f0badfdfbdaf945985b1b12d8b30f98d7e5f60d063a3"},
-    {file = "quiltwright-0.17.0.tar.gz", hash = "sha256:8560f434f49a797eac1cc080f32deeffad85e5755127f496bb4646cabce41b9f"},
+    {file = "quiltwright-0.17.1-py3-none-any.whl", hash = "sha256:99c99048955ba23e63c6312582f1ee43aed612607c6a034cd7b0d84bc392ed83"},
+    {file = "quiltwright-0.17.1.tar.gz", hash = "sha256:b3d6ca9ab228134e2a0e312f527712f71ccdbb97cd2b082b636b72022f37ed56"},
 ]
 
 [package.dependencies]
