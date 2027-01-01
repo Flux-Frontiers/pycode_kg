@@ -20,7 +20,7 @@ from kg_utils.semantic import META_COLUMNS
 from kg_utils.vector_backend import SqliteVecBackend
 
 from pycode_kg.cli.main import cli
-from pycode_kg.cli.options import exclude_option, include_option, repo_option
+from pycode_kg.cli.options import exclude_option, include_option, repo_option, require_graph
 from pycode_kg.config import load_exclude_dirs, load_include_dirs
 from pycode_kg.index import (
     SemanticIndex,
@@ -136,6 +136,7 @@ def build_index(
     """Build the sqlite-vec semantic index from an existing pycodekg SQLite database."""
     repo_root = Path(repo).resolve()
     sqlite_path = Path(sqlite) if sqlite else repo_root / ".pycodekg" / "graph.sqlite"
+    require_graph(sqlite_path)
     vectors_path = Path(vectors) if vectors else repo_root / ".pycodekg" / "vectors.sqlite"
 
     if not verbose:

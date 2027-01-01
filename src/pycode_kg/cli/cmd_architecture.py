@@ -20,6 +20,7 @@ import click
 
 from pycode_kg.architecture import ArchitectureAnalyzer
 from pycode_kg.cli.main import cli
+from pycode_kg.cli.options import require_graph
 from pycode_kg.store import GraphStore
 
 
@@ -76,10 +77,7 @@ def architecture(
     repo_path = Path(repo_root).resolve()
     db_path = Path(db or repo_path / ".pycodekg" / "graph.sqlite")
 
-    if not db_path.exists():
-        raise click.UsageError(
-            f"SQLite graph not found: {db_path}\nRun 'pycodekg build' first to index your repository."
-        )
+    require_graph(db_path)
 
     store = GraphStore(db_path)
     try:

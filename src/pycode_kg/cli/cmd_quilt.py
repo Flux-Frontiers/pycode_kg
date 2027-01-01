@@ -24,6 +24,7 @@ from pathlib import Path
 import click
 
 from pycode_kg.cli.main import cli
+from pycode_kg.cli.options import require_graph
 
 _VIZ3D_EXTRA = 'pip install "pycode-kg[viz3d]"'
 
@@ -139,10 +140,7 @@ def quilt(  # noqa: PLR0913 - one option per knob, by design
 ) -> None:
     """Grow the repository as a tree and render it as a Looking Glass quilt."""
     db_path = Path(db)
-    if not db_path.exists():
-        raise click.UsageError(
-            f"Database not found: {db_path}\nRun 'pycodekg build' first to index your repository."
-        )
+    require_graph(db_path)
 
     try:
         import pyvista as pv  # noqa: PLC0415

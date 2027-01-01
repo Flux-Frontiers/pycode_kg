@@ -18,6 +18,7 @@ from pycode_kg.analysis.centrality import (
     aggregate_module_scores,
 )
 from pycode_kg.cli.main import cli
+from pycode_kg.cli.options import require_graph
 
 
 @cli.command("centrality")
@@ -54,6 +55,7 @@ def cmd_centrality(
     write_db: bool,
 ) -> None:
     """Compute Structural Importance Ranking over the resolved PyCodeKG graph."""
+    require_graph(db)
     ranker = StructuralImportanceRanker(db)
     records = ranker.compute(kinds=set(kinds) if kinds else None, top=None)
 

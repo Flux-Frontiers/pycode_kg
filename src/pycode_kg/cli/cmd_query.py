@@ -18,7 +18,7 @@ from pathlib import Path
 import click
 
 from pycode_kg.cli.main import cli
-from pycode_kg.cli.options import model_option, sqlite_option, vectors_option
+from pycode_kg.cli.options import model_option, require_graph, sqlite_option, vectors_option
 from pycode_kg.kg import PyCodeKG
 from pycode_kg.lexical import CHANNELS
 from pycode_kg.store import DEFAULT_K, DEFAULT_RELS
@@ -76,6 +76,7 @@ def query(
     :param rels: Comma-separated edge types to follow during expansion.
     :param include_symbols: When set, include low-level symbol nodes in results.
     """
+    require_graph(sqlite)
     rels_tuple = tuple(r.strip() for r in rels.split(",") if r.strip())
 
     # query-only does not need repo_root for source reading; use sqlite parent as placeholder
@@ -185,6 +186,7 @@ def pack(
     :param max_nodes: Maximum nodes to include in the pack (``None`` for no limit).
     :param out: Output file path; when omitted, writes to stdout.
     """
+    require_graph(sqlite)
     rels_tuple = tuple(r.strip() for r in rels.split(",") if r.strip())
 
     kg = PyCodeKG(

@@ -22,6 +22,7 @@ from pathlib import Path
 import click
 
 from pycode_kg.cli.main import cli
+from pycode_kg.cli.options import require_graph
 
 _VIZ_EXTRA = 'pip install "pycode-kg[viz]"'
 
@@ -151,8 +152,7 @@ def viz_export(
     from pycode_kg.store import GraphStore  # noqa: PLC0415
 
     db_path = Path(db)
-    if not db_path.is_file():
-        raise click.UsageError(f"No graph at {db_path}. Run `pycodekg build-sqlite` first.")
+    require_graph(db_path)
 
     scores = None
     if metric != "none":
@@ -226,11 +226,7 @@ def viz_export(
 def viz3d(db: str, layout: str, width: int, height: int) -> None:
     """Launch the PyCodeKG 3-D PyVista knowledge-graph visualizer."""
     db_path = Path(db)
-    if not db_path.exists():
-        raise click.UsageError(
-            f"Database not found: {db_path}\n"
-            "Run 'pycodekg build-sqlite' first to index your repository."
-        )
+    require_graph(db_path)
 
     from pycode_kg.viz3d import launch  # noqa: PLC0415
 

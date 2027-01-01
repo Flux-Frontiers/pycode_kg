@@ -17,7 +17,7 @@ from pathlib import Path
 import click
 
 from pycode_kg.cli.main import cli
-from pycode_kg.cli.options import model_option, sqlite_option, vectors_option
+from pycode_kg.cli.options import model_option, require_graph, sqlite_option, vectors_option
 from pycode_kg.explain import render_explain
 from pycode_kg.kg import PyCodeKG
 
@@ -45,6 +45,7 @@ def explain(
     NODE_ID is the stable identifier of a node, e.g.:
     fn:src/pycode_kg/store.py:GraphStore.expand
     """
+    require_graph(sqlite)
     # explain-only does not need repo_root for source reading; use sqlite parent as placeholder
     repo_root = Path(sqlite).parent
 

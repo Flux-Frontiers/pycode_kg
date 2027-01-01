@@ -9,6 +9,21 @@ Note: older entries preserve the API names used at that release (for example com
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `kgmodule-utils>=0.41.0`, for `graph_is_built()`.
+
+### Fixed
+
+- **A folder that was never built, or a graph with no nodes, is refused.**
+  `query`, `pack`, `explain`, `analyze`, `architecture`, `centrality`,
+  `build-index`, `snapshot save`, `viz-export`, `viz3d` and `quilt` now stop
+  with `No graph at <path>. Build it first with 'pycodekg build'.`, exit with
+  status 1 and write nothing. Before, `explain`, `build-index` and
+  `snapshot save` created an empty graph, `analyze` exited with status 0, and
+  others ended in a traceback. An interrupted build leaves a graph with no
+  nodes.
+
 ## [0.34.1] - 2026-12-29
 
 ### Changed

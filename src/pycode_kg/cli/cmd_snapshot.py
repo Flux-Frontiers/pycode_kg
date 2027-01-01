@@ -22,7 +22,7 @@ import click
 from click.core import ParameterSource
 
 from pycode_kg.cli.main import cli
-from pycode_kg.cli.options import sqlite_option
+from pycode_kg.cli.options import require_graph, sqlite_option
 from pycode_kg.kg import PyCodeKG
 from pycode_kg.pycodekg import DEFAULT_MODEL
 from pycode_kg.pycodekg_thorough_analysis import PyCodeKGAnalyzer
@@ -134,6 +134,7 @@ def save_snapshot(
     """
     repo_root = Path(repo).resolve()
     db_path = _graph_for_repo(sqlite, repo_root)
+    require_graph(db_path)
     snapshots_path = (
         Path(snapshots_dir).resolve() if snapshots_dir else (repo_root / ".pycodekg" / "snapshots")
     )
